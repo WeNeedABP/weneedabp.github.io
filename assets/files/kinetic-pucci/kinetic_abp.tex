@@ -1,0 +1,1622 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,xcolor,fancyhdr,enumitem}
+\definecolor{ink}{RGB}{20,62,82}
+\definecolor{accent}{RGB}{0,104,106}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={The sharp kinetic ABP exponent via Gaussian concentration},
+pdfsubject={Kinetic Pucci maximum principle, measurable coefficients, endpoint}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}The sharp kinetic ABP exponent}
+\fancyhead[R]{\small\sffamily\color{ink}Gaussian concentration}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\allowdisplaybreaks[2]
+\setlist{nosep,leftmargin=2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{Q_1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ABP}{\mathsf{ABP}}
+\newcommand{\pc}{p_{\rm crit}}
+\newcommand{\kin}{\partial_{\rm kin}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\dd}{\,d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\Large\sffamily\bfseries\color{ink} The sharp kinetic ABP exponent\\[3pt]
+\large Variational formulas, endpoint failure and the large-ratio limit\par}
+\medskip
+\noindent
+We determine the critical exponent for the full measurable class by the exponential rate of finite Gaussian optimizations. The estimate holds exactly above this exponent. At equality we give normalized counterexamples with smooth coefficients at the original ellipticity ratio. The exponent increases strictly once it exceeds \(2d+1\). Its limit \(P(d)\) satisfies
+\[
+  \boxed{\quad 4d+1<P(d)<\infty,\qquad P(1)>6,\qquad P(d)\ge P(d-1)+3\ \ (d\ge2).\quad}
+\]
+Both proposed upper assertions with \(4d\) are false. We also give an independent variational formula for \(P(d)\) using a Jensen inequality with no ellipticity parameter.
+
+\section{Statement and independent formula}\label{sec:formula}
+
+Write \(N=4d+2\) and \(\A=\{B=B^\top:I\le B\le\kappa I\}\), with \(d\ge1\) and \(1\le\kappa<\infty\).
+The domain is \(Q_1=(-1,0)\times B_1\times B_1\), using Euclidean balls. The kinetic boundary in its closure consists of \(t=-1\), \(|v|=1\), and \(|x|=1\) with \(v\cdot x\le0\).
+For any Borel \(A\in\A\) a.e., let
+\[
+ \K_Au=(\partial_t+v\cdot\nabla_x)u-A:D_v^2u,\qquad
+ A:H=\tr(AH)\quad\text{for symmetric matrices}.
+\]
+For \(1\le p<\infty\) let \(\ABP_p\) denote the bound
+\(\|u^+\|_\infty\le C(d,\kappa,p)\|f^+\|_p\)
+for \(u\in C(\overline Q_1)\) such that \(\partial_tu,\nabla_xu,\nabla_vu,D_v^2u\) exist and are continuous in \(Q_1\), \(u\le0\) on \(\kin Q_1\), and \(\K_Au\le f\in L^p(Q_1)\) a.e.
+Let \(\pc\) be the infimum of these admissible exponents, with \(\inf\varnothing=+\infty\). All volumes are Lebesgue volumes.
+
+\subsection*{A sequence defined by Gaussian integrations}
+Use elapsed time \(s\) and phase coordinates \((y,w)\) for this definition. Set
+\[
+ D=(0,1)\times(-1,1)^{2d}.
+\]
+For \(a>0\) let \(P_a^B\) average phase functions at a Gaussian point with mean
+\((y+aw,w)\) and covariance
+\begin{equation}\label{eq:gaussian}
+  2\begin{pmatrix} a^3 B/3 & a^2 B/2 \\ a^2 B/2 & a B \end{pmatrix}.
+\end{equation}
+Use the identity for \(a=0\).
+For positive integers \(n,m\), set \(h=2^{-m}\) and
+\[
+ \A_m=\{I+(\kappa-1)C: C=C^\top,\ 0\le C\le I,\ C_{ij}\in 2^{-m}\mathbb Z\}.
+\]
+In \(D\) select a union \(E\) of open grid cubes \(\prod_i(k_i h,(k_i+1)h)\), \(k_i\in\mathbb Z\), of total volume at most \(2^{-n}\). With \(E_s=\{(y,w):(s,y,w)\in E\}\), start at \(F_{2^m}=0\) and define \(F_j\) for \(j=2^m-1,\ldots,0\) by
+\begin{equation}\label{eq:recursion}
+ F_j(y,w)=\max_{B\in\A_m}
+ \left\{\int_0^h P_a^B\one_{E_{jh+a}}(y,w)\dd a
+                + P_h^B F_{j+1}(y,w)\right\}.
+\end{equation}
+Let \(L_{n,m}\) be the largest \(F_0(0,0)\) over the finitely many permitted choices of \(E\). Define
+\begin{equation}\label{eq:definition}
+ L_n=\lim_{m\to\infty}L_{n,m},\qquad
+ \alpha_d(\kappa)=\lim_{n\to\infty}\frac{-\log_2 L_n}{n}.
+\end{equation}
+We justify both limits in the indicated order. The characterization uses just \(d,\kappa\) and a prescribed collection of finite optimizations.
+
+\begin{theorem}\label{thm:main}
+One has \(0<\alpha_d(\kappa)\le 1/(2d+1)\) and
+\begin{equation}\label{eq:formula}
+ \boxed{\ \pc(d,\kappa)=\alpha_d(\kappa)^{-1},\qquad
+   \Delta_d(\kappa)=\alpha_d(\kappa)^{-1}-(2d+1).\ }
+\end{equation}
+For \(1\le p<\infty\), the estimate holds precisely for \(p>\alpha_d(\kappa)^{-1}\).
+At equality there are smooth coefficients in \(\A\) and classical subsolutions satisfying \(\|u^+\|_\infty=1\) and the kinetic boundary condition, with nonnegative sources tending to zero in the critical norm. The same sequence works for every smaller \(p\).
+The excess is nondecreasing in \(\kappa\) and vanishes at \(\kappa=1\).
+\end{theorem}
+
+\begin{theorem}\label{thm:counter}
+For every \(d\) and every \(p<4d+1\) in the given range \(p\ge1\), there is a finite \(\kappa_0(d,p)\) such that \(\ABP_p(d,\kappa)\) fails for all \(\kappa\ge\kappa_0(d,p)\). In particular, \(\pc(d,2^{96d})>4d\), and the monotone limit as \(\kappa\to\infty\) is at least \(4d+1\).
+\end{theorem}
+
+\paragraph{Guide to the proof.}
+Sections~\ref{sec:controls}--\ref{sec:endpoint} prove Theorem~\ref{thm:main}. The central point is a covering inequality that both gives the exponential rate and produces many large rewards for a single law at the endpoint. The conversion to classical subsolutions uses a finite recursion with smoothed maxima. Section~\ref{sec:counter} proves Theorem~\ref{thm:counter} using adaptive diagonal controls on nested time intervals. These proofs are independent of the appendices.
+
+Appendix~\ref{sec:periodic} isolates the coefficient obstruction by a periodic balance law with no source or distinguished point. Appendices~\ref{sec:moderate} and~\ref{sec:scalar} give an explicit region with \(\Delta_d=0\) and the smaller counterexample ratio \(\pc(1,409)>4\). Appendix~\ref{sec:universal} proves a finite upper bound independent of \(\kappa\) by a local integrability theorem. Appendix~\ref{sec:limit} establishes strict growth above the scaling value and characterizes \(P(d)\). Appendices~\ref{sec:cubic} and~\ref{sec:dimension} prove \(P(1)>6\) and \(P(d)\ge P(d-1)+3\) for \(d\ge2\).
+
+\section{Simple Gaussian controls}\label{sec:controls}
+
+Use a standard \(d\)-dimensional Brownian motion \(W\) and a finite deterministic partition of a bounded time interval starting at zero. On each interval choose a matrix \(B\in\A\) measurable with respect to the Brownian past at its left endpoint \(a\). Use
+\begin{equation}\label{eq:paths}
+ V_s=V_a+\sqrt{2B}(W_s-W_a),\qquad
+ X_s=X_a+\int_a^s V_b\dd b .
+\end{equation}
+We call these rules simple. Take the choices to be Borel functions of the observed path up to the decision time, modifying on null sets if necessary. The default start is \((0,0)\). We may use past observations beyond the phase point. Fresh increments are independent of the past. The conditional transition within a step is exactly \eqref{eq:gaussian}, by integrating \(\min(b,b')\), the Brownian covariance in one coordinate. Every law at \(s>0\) has a density, by conditioning on the start of the last positive-length step. For the occupation measure and its maximal mass at volume \(0<b\le1\), write
+\[
+ \mu^H(g)=\E\int_0^H g(s,X_s,V_s)\dd s,\qquad
+ G(b)=\sup\{\mu^1(E):E\subset D,\ |E|\le b,\ \text{simple rules}\}.
+\]
+The suprema include measurable sets. Absolute continuity permits Borel representatives.
+We use \(G(0)=0\).
+
+\begin{lemma}\label{lem:recursion}
+The inner limit exists, and \(L_n=G(2^{-n})>0\). In taking the supremum it suffices to use open sets.
+\end{lemma}
+\begin{proof}
+For fixed grid and target the recursion is optimal by backward conditioning. Select the first maximizing matrix in a fixed order to attain the maximum measurably. No use of past history can improve it, by the same conditioning. Subdividing a step while retaining its choice reproduces its joint transitions and rewards. Thus \(L_{n,m}\) increases weakly in \(m\) and is bounded by \(G(2^{-n})\).
+
+For the reverse bound, first approximate the target by open grid cells up to an arbitrarily small Lebesgue error, keeping the volume constraint. Indeed, shrink its measure slightly if necessary by nonatomicity, take a compact subset and cover it up to grid faces by sufficiently fine cells contained in an open superset of volume below the cap. Grid faces have zero occupation, and absolute continuity takes care of the errors for the fixed rule.
+The nested sets \(\A_m\) become uniformly dense in \(\A\), by first moving \(C\) slightly toward \(I/2\) and rounding its independent entries. This includes the trivial singleton case. For each refined dyadic interval use the old choice in force at its left endpoint, rounded in \(\A_m\), computing it from the original past. The matrix square roots converge in \(L^2(ds\,d\PP)\) by boundedness, since the old partition is finite. The resulting velocities converge in \(L^2\) at each time by independence and centering of the increments on the common refinement, and the positions converge by integration. For a fixed grid target, almost every time slice has null phase boundary under the original law. Thus the rewards converge by bounded convergence in time. Subdividing the target loses only null faces. This proves the limit. Positivity follows already by taking \(B=I\) and a small interior cube.
+\end{proof}
+
+Two elementary facts about these laws will be used. From a deterministic time \(a\), conditionally on the past, for \(b\ge0\) within the horizon,
+\begin{equation}\label{eq:moment}
+ \E_a |V_{a+b}-V_a|^2\le2d\kappa b,\qquad
+ \E_a|X_{a+b}-X_a-bV_a|^2\le d\kappa b^3 .
+\end{equation}
+These follow by orthogonality of centered increments and then Cauchy--Schwarz.
+Also, from \(z_0=(s_0,y_0,w_0)\), the change
+\begin{equation}\label{eq:scaling}
+ (s,y,w)\longmapsto
+ \left(\frac{s-s_0}{R^2},\frac{y-y_0-(s-s_0)w_0}{R^3},\frac{w-w_0}{R}\right)
+\end{equation}
+gives a simple rule starting at zero by Brownian scaling, with volumes multiplied by \(R^{-N}\) and time by \(R^{-2}\). At any deterministic start time we may fix the entire past and concatenate the observed path with fresh independent increments. The remaining decisions are then Borel functions of the fresh history. This also covers a start partway through a step, when the matrix for its remainder is already fixed. One may complete a shortened rule by \(B=I\). Thus if the relevant future part of a set \(E\) lies inside the inverse image of \(D\), its expected occupation from this start is at most \(R^2G(|E|/R^N)\) when the argument is at most one. Null time faces may be ignored.
+
+\section{A covering inequality and the rate}\label{sec:cover}
+
+On space-time use the distance
+\[
+ d_*(z,z')=\max\left\{ |\Delta s|^{1/2},\,|\Delta w|_\infty,\,
+  |\Delta y-\Delta s\,w|_\infty^{1/3},\,
+  |\Delta y-\Delta s\,w'|_\infty^{1/3}\right\},
+\]
+where \(z=(s,y,w)\), \(z'=(s',y',w')\) and \(\Delta z=z'-z\).
+This is a metric. For successive distances \(a,b\), the two residual position increments over the combined step have norms at most \(a^3+b^3+ab^2\) and \(a^3+b^3+a^2b\), respectively. Both are at most \((a+b)^3\). The other terms satisfy the triangle inequality directly. Balls \(\B_r(z)\) have volume \(c_d r^N\), since \eqref{eq:scaling} divides distances by \(R\). The metric gives the ordinary topology and closed bounded balls are compact.
+
+\begin{lemma}\label{lem:cover}
+There are constants \(C,H\), depending only on \(d,\kappa\), with the following property. For \(0<b\le1\), \(0<\lambda<1\), and open \(E\subset D\) of volume at most \(b\lambda\), there is a bounded open set \(O\supset E\), contained in a fixed bounded box, such that
+\begin{equation}\label{eq:enlarge}
+ |O|\le C b,\qquad
+ \mu^1(E)\le C G(\lambda)\,\mu^H(O).
+\end{equation}
+Here any simple rule on \([0,1]\) is extended by \(I\) to \(H\). In particular, with a possibly larger constant \(C_0\ge1\),
+\begin{equation}\label{eq:submult}
+ G(b\lambda)\le C_0 G(b)G(\lambda).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take \(O\) to consist of the centers of balls in which the fraction of \(E\) exceeds \(\lambda\). Openness follows from continuity of ball integrals in the center, by the triangle inequality and the ball volume formula. The radii are bounded by \((b/c_d)^{1/N}\), so \(O\) lies in a box depending only on \(d\). The fivefold covering argument gives
+\(|O|\le5^N|E|/\lambda\). For clarity, in a bounded family of balls of bounded radii, successively take maximal disjoint subfamilies in dyadic radius classes from large to small, avoiding previously chosen balls. Every omitted ball intersects a selected one of at least half its radius, and lies in its fivefold enlargement. The selected balls are countable by separability. Applying this to the balls witnessing membership in \(O\) proves the volume estimate.
+
+For \(z\in O\) let \(r(z)=\dist_*(z,O^c)/100\). From the balls of these radii select disjoint \(\B_{r_i}(z_i)\) by the same argument. Write \(B_i^a=\B_{a r_i}(z_i)\). Then \(B_i^5\) cover \(O\), and \(B_i^{10}\) are contained in \(O\) with bounded overlap. Indeed at any point in the latter balls the distance to \(O^c\) lies between \(90r_i\) and \(110r_i\). Disjointness and the ball volume formula bound the number meeting there. A nearest point of \(O^c\) gives
+\begin{equation}\label{eq:density}
+ |E\cap B_i^5|\le c_d(106r_i)^N\lambda.
+\end{equation}
+
+Fix \(i\), put \(r=r_i\), and let \(P_i\) be the probability that the space-time path in \([0,1]\) meets \(B_i^5\). We claim
+\begin{equation}\label{eq:hit}
+ \mu^1(E\cap B_i^5)\le C r^2 G(\lambda) P_i,\qquad
+ \mu^H(B_i^{10})\ge c r^2 P_i .
+\end{equation}
+First observe the path only at a finite dyadic time grid, including the endpoints, and let \(T_j\) be the first grid hit on the grid of spacing \(2^{-j}\), with value \(+\infty\) on a miss. Condition at each possible finite value of \(T_j\) on the entire past there. From that point the rest of \(B_i^5\) is at distance at most \(10r\). Use \eqref{eq:scaling} with \(R=C_1 r\) and \(C_1>10+106c_d^{1/N}\). By \eqref{eq:density} the conditional expected occupation of \(E\cap B_i^5\) after the grid hit, up to time \(1\), is at most \(C_1^2r^2G(\lambda)\). This bounds the expectation with integrand \(\one_{\{T_j\le s\}}\one_{E\cap B_i^5}(s,X_s,V_s)\) by \(C_1^2r^2 G(\lambda)\PP(T_j<\infty)\). As the grids refine, the hit events increase to the open-ball hit event by continuity of paths. Every time in the open ball, apart from a possible initial instant, is eventually at or after a grid hit. Bounded convergence proves the first bound.
+
+For the second, after a grid hit consider each increment of duration \(0\le u\le c_1 r^2\). By \eqref{eq:moment} and Chebyshev's inequality, with conditional probability at least \(1/2\) the change in velocity has norm at most \(r\) and the position relative to the initial free flight has norm at most \(r^3\), if \(c_1\le1\) is sufficiently small depending on \(d,\kappa\). The distance traveled is then at most \(2r\), putting the path inside \(B_i^{10}\). All \(r_i\) are bounded, so one fixed \(H>1\) accommodates these increments. Integrate in \(u\), then refine the grid. This gives the other half of \eqref{eq:hit}.
+
+Sum \eqref{eq:hit} using bounded overlap to obtain \eqref{eq:enlarge}. A fixed large dilation from zero puts \(O\cap\{0<s<H\}\) inside \(D\) with volume at most \(b\). Thus \(\mu^H(O)\le C'G(b)\) by \eqref{eq:scaling}. Approximation by open targets as in Lemma~\ref{lem:recursion} proves \eqref{eq:submult}.
+\end{proof}
+
+It follows that \(\log_2(C_0 L_n)\) is subadditive. Dividing a large index into multiples of a fixed one and a bounded remainder gives convergence of the ratio to the infimum of the ratios. In particular the second limit in \eqref{eq:definition} exists, with
+\begin{equation}\label{eq:lower}
+ L_n\ge C_0^{-1}2^{-\alpha_d(\kappa)n}.
+\end{equation}
+For the constant rule \(I\), take any small open box of positive occupation in \(D\). Dilating it by \(r\le1\) multiplies volume by \(r^N\) and occupation by \(r^2\) by Brownian scaling. Thus \(L_n\ge c2^{-2n/N}\) and \(0\le\alpha_d(\kappa)\le2/N\). We next rule out zero.
+
+\section{Finiteness for each ellipticity ratio}\label{sec:finite}
+
+We give the needed estimate for simple rules. We adapt the auxiliary heat flow attributed to Astra and presented by Loher, Mooney, Mouhot, Niebel, Silvestre and Zhu \cite[Sections 7--8]{LM}, in particular their equations (33)--(36), (42) and (43). We give a proof here to handle the occupation law directly and specify the constants.
+
+Put \(Y=\partial_s+w\cdot\nabla_y\). We use the elementary generator identity for \eqref{eq:paths}. For a smooth compactly supported test \(\phi\), the process
+\begin{equation}\label{eq:generator}
+ \phi(s,X_s,V_s)-\phi(0,X_0,V_0)-
+ \int_0^s (Y\phi+B_a:D_w^2\phi)(a,X_a,V_a)\dd a
+\end{equation}
+is a martingale, where \(B_a\) is the matrix in force at \(a\). Indeed the Gaussian transitions for fixed \(B\) form a semigroup and their generator is \(w\cdot\nabla_y+B:D_w^2\), by Taylor expansion in \eqref{eq:gaussian}. Differentiating in the time increment and integrating proves the conditional mean identity on each step. To justify differentiation, use the expansion on a short added step. Its remainder after division by step length tends to zero locally uniformly and is bounded by a polynomial in the initial velocity, integrable under each Gaussian. Conditioning over successive steps proves \eqref{eq:generator}. The identity in expectation holds at bounded stopping times, first by summing conditional increments for times in a finite grid, then by rounding up on refining grids and using continuity. It holds up to exit from a compact subset of an open domain for functions with just the continuous derivatives in the problem, by cutoff and ordinary local mollification of the function and its indicated derivatives.
+
+\begin{lemma}\label{lem:finite}
+Write \(q_*=1+1/(2d)\). For
+\begin{equation}\label{eq:small}
+ 1<q<q_*,\qquad D_q:=\frac{3q^2(q-1)}{2-q}d^2(\kappa-1)^2<1 ,
+\end{equation}
+the laws \(\mu^1\) from zero have densities bounded in \(L^q((0,1)\times\R^{2d})\) by a common constant depending only on \(d,\kappa,q\).
+\end{lemma}
+
+\begin{proof}
+For \(h>0\) let \(k_h\) be the centered Gaussian density on phase space with covariance \(2\int_0^h M_b\dd b\), where
+\[
+ M_h=\begin{pmatrix} h^2&-h/2\\-h/2&1/2\end{pmatrix}\otimes I_d .
+\]
+Write \(\xi=(y,w)\), \(\Xi_s=(X_s,V_s)\), and suppress \(h\) in
+\[
+ r(s,\xi)=\E k_h(\xi-\Xi_s),\qquad
+ r\bar B(s,\xi)=\E [B_s k_h(\xi-\Xi_s)].
+\]
+Both \(r,r\bar B\) satisfy \((\partial_h-M_h:D_\xi^2)g=0\). Here \(r>0\), \(\bar B\in\A\), \(\int r(s,\xi)\dd\xi=1\), and \(\sup r\le C_d h^{-2d}\) by the determinant of the covariance. Using \eqref{eq:generator} on the kernel gives
+\begin{equation}\label{eq:flow}
+ Yr=\diver_\xi(G_h\nabla_\xi r)+\diver_w(r\diver_w\bar B),
+ \qquad
+ G_h=\begin{pmatrix}h^2 I/2&-h I/2\\ -h I/2 & \bar B\end{pmatrix}.
+\end{equation}
+Indeed \((w-V_s)k_h(\xi-\Xi_s)=(h^2\nabla_y/2-h\nabla_w)k_h(\xi-\Xi_s)\) by Gaussian differentiation. The remaining term is \(\partial_{w_iw_j}(r\bar B_{ij})\), summed in \(i,j\). The time derivative in \eqref{eq:flow} is taken almost everywhere, with \(r\) absolutely continuous in time.
+
+For precision about integration, for \(0<\epsilon\le h\le1\) the Gaussians and their needed derivatives have bounds by polynomials times decaying Gaussians, uniformly on this range. The laws of \(\Xi_s\) have Gaussian tail bounds uniform in \(0\le s\le1\). For each component of \(V_s\), successive conditioning bounds the moment generating function by \(\exp(\kappa\theta^2 s)\) at \(\theta\in\R\), and Jensen's inequality applied to the time integral gives the same type of bound for \(X_s\). These facts allow spatial cutoffs in the generator identity and give integrable bounds for the convolved derivatives, including \(\partial_s r\) via \eqref{eq:flow} written with \(\partial_{w_iw_j}(r\bar B_{ij})\).
+For the quotient terms use Cauchy--Schwarz to bound
+\[
+ \frac{|\nabla r|^2+|\nabla(r\bar B)|^2}{r}+r|\nabla \bar B|^2
+ \le C_{\epsilon,d,\kappa}\E\!\left[(1+|\xi-\Xi_s|^2)k_h(\xi-\Xi_s)\right].
+\]
+Together with the upper bound for \(r^{q-1}\), these estimates justify the differentiations and integrations by parts below by taking increasing spatial cutoffs.
+
+The block matrices give
+\[
+ G_h\ge M_h/3,\qquad G_h\ge\operatorname{diag}(0,I/2),
+ \qquad M_h\ge\operatorname{diag}(0,I/4).
+\]
+One can check at \(h=1,\bar B=I\) by congruence, where the determinant in each coordinate for the first difference is \(1/36\).
+Let \(\iint\) mean integration in \((s,\xi)\) over the unit time slab and all phase space, and put \(J(h)=\iint r^q\).
+Testing \eqref{eq:flow} by \(qr^{q-1}\), discard the nonnegative terminal integral and use
+\[
+ r|\nabla_w r||\diver_w\bar B|\le |\nabla r|_{G_h}^2/2+r^2|\diver_w\bar B|^2,
+ \qquad |\diver_w\bar B|^2\le4d|\nabla \bar B|_{M_h}^2.
+\]
+Here \(|u|_M^2=u^\top M u\), with sums over entries for tensor gradients. Using the auxiliary heat equation for \(r\) gives
+\begin{equation}\label{eq:J}
+ -\frac{J'(h)}6=\frac{q(q-1)}6\iint r^{q-2}|\nabla r|_{M_h}^2
+ \le\int r(0,\xi)^q\dd\xi+4d q(q-1)\iint r^q|\nabla \bar B|_{M_h}^2.
+\end{equation}
+For an entry \(b\) of \(\bar B-(1+\kappa)I/2\), both \(rb\) and \(r\) solve the auxiliary equation. The chain rule, with \(l=\nabla\log r\), yields
+\begin{align*}
+ (\partial_h-M_h:D^2)(r^q b^2)
+ &=-r^q\big[q(q-1)b^2|l|_{M_h}^2+
+ 4(q-1)b\langle l,\nabla b\rangle_{M_h}+2|\nabla b|_{M_h}^2\big]\\
+ &\le -c_q r^q |\nabla b|^2_{M_h},\qquad c_q=2(2-q)/q ,
+\end{align*}
+by completing the square. Integrate in space-time and \(h\in[\epsilon,1]\), and sum the entries. The squared Frobenius norm of the centered matrix is at most \(d(\kappa-1)^2/4\), so
+\[
+ c_q\int_\epsilon^1\iint r^q|\nabla \bar B|_{M_h}^2\dd h
+ \le \frac{d(\kappa-1)^2}{4}J(\epsilon).
+\]
+The initial term in \eqref{eq:J} is bounded by \(C h^{-2d(q-1)}\), integrable under \eqref{eq:small}. Since \(J(1)\le C\), integrating \eqref{eq:J} gives
+\(
+ J(\epsilon)\le C(d,q)+D_q J(\epsilon).
+\)
+Absorb the last term. As \(\epsilon\downarrow0\) the smoothed laws converge against compactly supported continuous functions to \(\mu^1\). The uniform bound passes by duality.
+\end{proof}
+
+By Hölder, \(G(b)\le C b^{1-1/q}\) for each \(q\) in \eqref{eq:small}. Such \(q>1\) exist for every finite \(\kappa\). Consequently \(\alpha_d(\kappa)>0\), and in fact it equals \(2/N\) whenever \(D_{q_*}\le1\), by taking \(q\uparrow q_*\). This gives an explicit neighborhood of \(\kappa=1\) with zero excess.
+
+\section{Sufficiency for the full measurable class}\label{sec:suff}
+
+Let \(\alpha=\alpha_d(\kappa)\) and \(p>1/\alpha\). Fix \(1/p<\gamma<\alpha\).
+By \eqref{eq:definition}, monotonicity between consecutive dyadic volumes and enlargement of a finite constant,
+\(G(b)\le C b^\gamma\) for \(0\le b\le1\).
+For any measurable \(g\ge0\) supported in \(D\),
+\begin{equation}\label{eq:layer}
+ \mu^1(g)\le C_p\|g\|_{L^p}.
+\end{equation}
+Indeed normalize \(\|g\|_p=1\), use \(\mu^1\le1\) in total mass for levels below one, and integrate \(C\lambda^{-p\gamma}\) over \(\lambda\ge1\) using \(|\{g>\lambda\}|\le\lambda^{-p}\). The zero-norm case uses absolute continuity.
+
+Put \(\M^+(H)=\max_{B\in\A} B:H\). This is Lipschitz in \(H\). A maximizing Borel choice is \(I+(\kappa-1)\one_{(0,\infty)}(H)\) by spectral calculus, where the projection is a pointwise limit of continuous matrix functions. For a given admissible subsolution set
+\[
+ g=\big[(\partial_t+v\cdot\nabla_x)u-\M^+(D_v^2u)\big]^+ .
+\]
+It is continuous in \(Q_1\) and \(g\le f^+\) a.e. This also explains the equivalence of the linear and Pucci formulations under the indicated regularity.
+
+Fix \((t_0,x_0,v_0)\in Q_1\). Start \((X,V)\) at \((-x_0,v_0)\) and look at
+\[
+ Z_s=(t_0-s,-X_s,V_s).
+\]
+Stop at the first time \(\sigma\) when \(t_0-s=-1+\eta\), \(|X_s|=1-\eta\) or \(|V_s|=1-\eta\), for small \(\eta>0\). On each step of a uniform time mesh up to time one, use the maximizing matrix for \(D_v^2u(Z_s)\) at its left endpoint if still running, and \(I\) after stopping at subsequent mesh points. The generator in \eqref{eq:generator} acting on \(u(Z_s)\) is \(-\K_{B_s}u\) evaluated there. The stopped identity gives
+\begin{equation}\label{eq:stopped}
+ u(t_0,x_0,v_0)
+ \le \E u(Z_\sigma)+\E\int_0^\sigma g(Z_s)\dd s+o(1)
+\end{equation}
+as the mesh tends to zero with \(\eta\) fixed.
+To see the error bound, on the stopped compact region the loss in the maximizing pairing is bounded by \(2\sqrt d\,\kappa\) times the oscillation in the Frobenius norm of the Hessian from the left endpoint to the current point. Before stopping the position varies by at most the step length and the time by the same amount. For velocity use \eqref{eq:moment} and Chebyshev's inequality. Uniform continuity and boundedness of the Hessian there give a vanishing expected integrated loss.
+
+Extend \(g\) by zero. Under \eqref{eq:scaling} from the start with \(R=4\), all points in the time range that can contribute to the integral are sent inside \(D\), up to null times. Indeed the velocity difference is at most two and the position relative to free flight has norm at most three. Thus \eqref{eq:layer} bounds the integral by \(C 4^{2-N/p}\|f^+\|_p\), independently of the mesh and \(\eta\).
+At a first spatial exit the left derivative of \(|-X_s|^2\) is nonnegative, so \((-X_s)\cdot V_s\le0\). Projecting an exit point to the corresponding true boundary face changes it by at most \(\eta\), retaining the inequality on that face. This includes grazing and simultaneous exits. Uniform continuity on the closure yields \(u(Z_\sigma)\le o_{\eta\downarrow0}(1)\) uniformly. Take the mesh limit in \eqref{eq:stopped}, then \(\eta\downarrow0\), and finally the supremum over starting points. This proves sufficiency without any coefficient regularity.
+
+
+\section{From large rewards to classical counterexamples}\label{sec:transfer}
+
+The next step is needed because the values in the finite recursion may fail to be differentiable. We give a direct regularization that works at each fixed finite \(p\). No smoothness constants will have to be uniform.
+
+\begin{lemma}\label{lem:transfer}
+Fix \(1\le p<\infty\), \(H>0\), and a simple rule from zero with finitely many possible matrix values. For \(0\le g\in C_c^\infty((0,H)\times\R^{2d})\), suppose \(J=\mu^H(g)>0\).
+For every \(\varepsilon>0\) there are smooth \(A\in\A\) and \(u\) on \(Q_1\), continuous up to the boundary, satisfying
+\[
+ u\le0\ \text{on }\kin Q_1,\qquad
+ \|u^+\|_\infty=1,\qquad
+ \|(\K_Au)^+\|_{L^p(Q_1)}
+ \le C(d,\kappa,p,H)\frac{\|g\|_p+\varepsilon}{J}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(C_b=3+2d\kappa\) and \(0<\tau<1/2\) so that \(2C_b\tau\le1/4\).
+By the change \((s,y,w)\mapsto(r^2s,r^3y,rw)\) with \(r=\sqrt{\tau/H}\), carry the entire rule to \([0,\tau]\) and set the new reward at the changed point equal to the old one. The reward integral is multiplied by \(r^2\), and the norm by \(r^{N/p}\). These fixed factors are absorbed in the lemma. We now use \(g,J\) for the rescaled objects.
+
+\paragraph{Finite control values.}
+Let \(0=a_0<\cdots<a_k=\tau\) be the partition and \(\mathscr A\subset\A\) the finite action set of size \(l\).
+Define the exact value \(U\) backwards from terminal zero. For a continuation \(W\) at \(a_{j+1}\), the branches on \(a_j\le s\le a_{j+1}\) are
+\begin{equation}\label{eq:branches}
+ W_B(s,y,w)=P_{a_{j+1}-s}^B W(y,w)
+   +\int_0^{a_{j+1}-s}P_b^B g(s+b,\cdot)(y,w)\dd b ,
+ \qquad B\in\mathscr A .
+\end{equation}
+Take the maximum at each point, with continuation the value already constructed at the right endpoint. This defines a bounded continuous function, since the branches match the continuation at that endpoint and the Gaussian increments tend to zero as their duration tends to zero. Continuity here follows by using the same standard Gaussian variables as the parameters vary and applying dominated convergence.
+As in Lemma~\ref{lem:recursion}, \(M=\sup U\ge U(0,0,0)\ge J\).
+Fix \(0<s_*<\tau\), \(y_*,w_*\) with \(U(s_*,y_*,w_*)>3M/4\), possible by continuity. The compact region on which approximation will be needed is the image of \([-\tau,0]\times\overline B_1\times\overline B_1\) by
+\begin{equation}\label{eq:reflection}
+ s=-t,\qquad y=y_*-x+(s-s_*)w_*,\qquad w=w_*+v .
+\end{equation}
+Its Jacobian has absolute value one. It suffices to approximate on a fixed larger bounded phase box times \([0,\tau]\).
+
+\paragraph{Smoothing the maxima.}
+Build a new value \(\widetilde U\) backwards with its own continuation in \eqref{eq:branches}, replacing the maximum on each slab by
+\[
+ S_e(W_B)=e\log\left(l^{-1}\sum_{B\in\mathscr A}\exp(W_B/e)\right)
+\]
+for a positive \(e=e_j\) chosen after fixing the continuation to the right. The slab values still match at the time nodes. They are smooth on each closed slab with bounded phase derivatives of any fixed order. Indeed the phase dependence of the Gaussian point is affine with bounded derivative on bounded time intervals, and the assertion follows by induction and differentiation of \eqref{eq:branches}. Time derivatives on compact sets follow also from the branch equation
+\[
+ -Y W_B-B:D_w^2 W_B=g,
+\]
+by the Gaussian semigroup calculation of Section~\ref{sec:finite}.
+The replacement loses at most \(e\log l\) per slab in uniform value, since both operations preserve addition of constants and are monotone. Hence the global uniform error is at most \(\sum_j e_j\log l\).
+
+Let \(\theta_B\) be the weights proportional to \(\exp(W_B/e)\), and \(H_B=D_w^2 W_B\). The velocity Hessian of \(S_e\) is \(\sum\theta_B H_B\) plus the positive semidefinite covariance of the velocity gradients divided by \(e\). Monotonicity of \(\M^+\) therefore gives
+\begin{equation}\label{eq:soft}
+ -Y S_e-\M^+(D_w^2 S_e)
+ \le g+\sum_B\theta_B\M^+(H_B)-\M^+\left(\sum_B\theta_B H_B\right).
+\end{equation}
+The last difference is nonnegative and tends to zero almost everywhere as \(e\downarrow0\) with the branches fixed. In fact the limiting weights are supported on maxima, and at almost every tie the tied velocity Hessians agree. To justify this, for each smooth branch difference its first derivative in any velocity coordinate vanishes a.e. on its zero set by restricting to lines and discarding isolated zeros. Apply the same fact to each first derivative on its zero set and use Fubini again. This proves the assertion for all finitely many pairs at once.
+
+For fixed branches the last difference in \eqref{eq:soft} is bounded on the compact box by a constant independent of \(e\). By dominated convergence it can be made arbitrarily small in \(L^p\) there. Choose the \(e_j\) successively from right to left, making the total uniform value error and the total \(L^p\) norm of the positive residual above \(g\) as small as desired. Later choices to the left do not change earlier choices to the right.
+
+\paragraph{Time nodes and localization.}
+Average \(\widetilde U(s+b,y,w)\) with a smooth nonnegative probability kernel supported in \((\delta/2,\delta)\) in \(b\), extending the function by zero past \(\tau\). It is already zero near \(\tau\) by compact support of \(g\) in time. Since the values match at all nodes, the distributional time derivative is just the piecewise derivative. For the now fixed finite construction all indicated derivatives are locally bounded on the closed slabs. The averages converge uniformly in value on our box and in the required derivatives almost everywhere and in \(L^p\), by dominated convergence. The result \(U^\delta\) is smooth, including up to \(s=0\), and \(\M^+\) is Lipschitz. Thus we may ensure
+\begin{equation}\label{eq:smoothed}
+ |U^\delta-U|\le M/16,\qquad
+ \|(-Y U^\delta-\M^+(D_w^2U^\delta)-g)^+\|_p\le\varepsilon'
+\end{equation}
+on our box, for any \(\varepsilon'>0\).
+
+Write \(U^\sharp\) for the pullback of \(U^\delta\) by \eqref{eq:reflection}, for which \(\partial_t+v\cdot\nabla_x\) acts as \(-Y\) and \(D_v^2\) acts as \(D_w^2\). Choose a smooth matrix \(A\in\A\) so that \(A:D_v^2 U^\sharp\) is within \(\varepsilon'\) of the maximum on the compact cylinder. For example, use a finite cover by neighborhoods on each of which one constant maximizing choice at its center loses less than \(\varepsilon'\), and a smooth partition of unity, mixing with \(I\) off the cylinder. The convex set \(\A\) is preserved.
+
+On \(-\tau\le t\le0\) put
+\[
+ b(t,x,v)=|x|^2+|v|^2+C_b(t+2\tau),\qquad
+ u_0=\Phi(U^\sharp-M b),
+\]
+where \(\Phi\) is smooth, convex, vanishes on \((-\infty,0]\), has \(0\le\Phi'\le1\), and \(\Phi(z)\ge z-M/8\). One can average \((z-a)^+\) over a smooth bump of total mass one in \(0<a<M/8\). Extend \(u_0\) by zero at earlier times, smoothly since \(U^\sharp=0\) near \(-\tau\). On both lateral sides \(M b\ge M\) and \(U^\sharp\le M\), the latter because the smoothed maxima are below the exact value and the time average preserves the global bound. The initial condition is zero. At \((-s_*,0,0)\) the value exceeds \(M/4\) by \eqref{eq:smoothed} and \(2C_b\tau\le1/4\).
+Finally \(\K_A b=C_b+2v\cdot x-2\tr A\ge1\). By the chain rule the convex composition contributes a nonpositive second derivative term, so
+\[
+ \|(\K_A u_0)^+\|_p\le\|g\|_p+(1+|Q_1|^{1/p})\varepsilon'.
+\]
+Divide by \(\|u_0\|_\infty\), undo the fixed factors from the change of scale in the bound, and choose \(\varepsilon'\) sufficiently small. This proves the lemma.
+\end{proof}
+
+\begin{remark}
+When the rule uses only diagonal matrices, the lemma gives smooth diagonal \(A\). In the proof take the maximum defining \(\M^+\) only over diagonal matrices in \(\A\). This maximum still has all the monotonicity, convexity and continuity properties used in \eqref{eq:soft}, and the partition of unity preserves diagonality. Moreover, in either version one can prescribe \(A=I\) and \(A=\kappa I\) on two disjoint smaller early-time slabs by smooth convex interpolation within \(t<-\tau\), where \(u_0\) is identically zero. Thus even attainment of both ellipticity bounds can be arranged.
+\end{remark}
+
+\section{The endpoint and normalized failures}\label{sec:endpoint}
+
+Let \(p_0=1/\alpha\), with \(\alpha=\alpha_d(\kappa)\), and \(b_n=2^{\alpha n}L_n\).
+By \eqref{eq:lower}, \(b_n\ge C_0^{-1}\). There is a constant \(c>0\) and an unbounded sequence of \(n\) for which
+\begin{equation}\label{eq:records}
+ b_n\ge c\,\max_{1\le j\le n}b_j .
+\end{equation}
+If the sequence is bounded, use the uniform lower bound, and if unbounded take successive record indices.
+
+For each such \(n>1\), Lemma~\ref{lem:recursion} gives an open grid target \(E\) of volume at most \(2^{-n}\) and a simple rule with finitely many actions for which \(\mu^1(E)\ge L_n/2\).
+For \(1\le i\le n-1\), apply \eqref{eq:enlarge} at \(b=2^{-i}\), \(\lambda=2^{-(n-i)}\). For this \emph{same} extended law and sets \(O_i\) in a fixed box we have
+\[
+ |O_i|\le C2^{-i},\qquad
+ \mu^H(O_i)\ge \frac{L_n}{2C L_{n-i}}
+ \ge c' 2^{-\alpha i},
+\]
+by \eqref{eq:records}. Choose smooth \(0\le\phi_i\le1\) compactly supported inside \(O_i\cap\{0<s<H\}\) with \(\mu^H(\phi_i)\ge c'2^{-\alpha i}/2\). This follows by inner regularity and a smooth cutoff, since endpoint times have zero mass.
+
+The source \(g_n=\sum_{i=1}^{n-1}2^{\alpha i}\phi_i\) satisfies
+\begin{equation}\label{eq:endpoint}
+ \mu^H(g_n)\ge c''(n-1),\qquad \|g_n\|_{p_0}^{p_0}\le C'(n-1).
+\end{equation}
+For the latter, bound the pointwise sum by a geometric series up to the largest present index. Its \(p_0\)-th power is at most \(C_\alpha\sum_i 2^i\one_{O_i}\). No nesting assumption on the sets is needed.
+
+Apply Lemma~\ref{lem:transfer} with error one and \(p=p_0\), and set \(f_n=(\K_{A_n}u_n)^+\). It gives classical subsolutions with
+\[
+ \|u_n^+\|_\infty=1,\qquad
+ \|f_n\|_{p_0}\le C(n-1)^{1/p_0-1}\longrightarrow0.
+\]
+Here \(p_0\ge2d+1>1\). Every matrix employed remains in the original fixed \(\A\). For \(1\le p<p_0\) the same sequence works by Hölder on \(Q_1\). This proves failure at and below the threshold even when \(\alpha=2/N\), a conclusion that needs more than scaling.
+
+The control classes defining \(G\) are nested with respect to \(\kappa\), so \(\alpha_d(\kappa)\) is nonincreasing. The conclusion following Lemma~\ref{lem:finite} gives \(\Delta_d(1)=0\). Together with Section~\ref{sec:suff} this proves Theorem~\ref{thm:main}. The corresponding estimate on \(Q_r\) follows by applying the unit estimate to \(u(r^2t,r^3x,rv)\), with factor \(r^{2-N/p}\) on the norm and the stated dilated kinetic boundary.
+
+
+\section{Concentration at a nested family of times}\label{sec:counter}
+
+We now prove Theorem~\ref{thm:counter}. We use only simple rules with diagonal matrices having entries \(1\) or \(\kappa\). A key feature is the ability to change the total rate of velocity diffusion. The construction uses the estimates on \emph{all} trajectories, including those on which an attempted return fails.
+
+In this section write \(|v|_1=\sum_i|v_i|\), and use \((x,v)\) for a starting phase point of \eqref{eq:paths}. The unit rule means \(B=I\).
+
+\begin{lemma}[Quantitative return estimate]\label{lem:reset}
+Fix a length \(L>0\), an integer \(J\ge2\), and \(1\le\kappa<\infty\). There is a simple rule on \([0,L]\), Borel in its inputs with a common deterministic partition, such that for every \((x,v)\) and every \(a>0\),
+\begin{align}
+ \E_{x,v}\big[|V_L|_1+|X_L|_1/L\big]
+ &\le 2|v|_1+13|x|_1/L+400d\sqrt L,\label{eq:gap1}\\
+ \PP_{x,v}\big(|V_L|_1+|X_L|_1/L>a\big)
+ &\le \frac{48d\sqrt L}{a}\,2^{-J/2}\nonumber\\[-2pt]
+ &\quad +1600\kappa^{-1/3}
+ \left(\frac{|v|_1}{\sqrt L}+\frac{|x|_1}{L^{3/2}}+dJ\right).
+ \label{eq:gap2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\emph{Steering during one stage.}
+On an interval of length \(\ell\), from \((y,u)\), set \(b=-y/\ell\). The first part of the stage has \(m_0=\lfloor\kappa^{2/3}\rfloor\) steps of length \(\ell/(2\kappa)\), hence duration \(h_0\le\ell/(2\kappa^{1/3})\).
+In coordinate \(i\) use \(B_{ii}=\kappa\) until the first grid value reaching or crossing \(b_i\) from the starting side. Use \(B_{ii}=1\) after this, including from the outset if \(u_i=b_i\). After \(h_0\) use the unit rule. Use times relative to the stage start.
+
+The high-diffusion grid increments have law \(\sqrt\ell\, Z\), \(Z\) standard normal. The expected overshoot on a crossing is at most \(2\sqrt\ell\), uniformly in the distance to the target. Indeed for \(z,r\ge0\),
+\[
+ \frac{\PP(Z\ge z+r)}{\PP(Z\ge z)}\le e^{-r^2/2}
+\]
+by shifting the density, and integration in \(r\) bounds the conditional excess by \(\sqrt{\pi/2}<2\). Condition on the past before each possible first crossing and sum the disjoint events. The signed gap, oriented positive initially and stopped on crossing, is a grid martingale. Thus its expected absolute value at any grid horizon is at most \(|u_i-b_i|+4\sqrt\ell\), by adding twice the expected overshoot to the signed mean. After a crossing, or after the grid ends with no crossing, the unit increments add at most \(\sqrt{2\ell}\) in expected absolute value by conditioning at the switching time, which takes finitely many values. Inside a high-diffusion step the expected absolute increment from the preceding grid value is at most \(\sqrt\ell\). Consequently
+\begin{equation}\label{eq:stage1}
+ \sup_{0\le r\le\ell}\E |V_r|_1
+ \le |u|_1+2|b|_1+7d\sqrt\ell.
+\end{equation}
+
+Count an initial equality as a crossing at time zero. Declare success \(S\) if all coordinates have reached or crossed by \(h_0\) and
+\[
+ |X_{h_0}-y-h_0 b|_1\le\ell^{3/2}.
+\]
+For \(r\ge h_0\), \(\E[\one_S |V_r-b|_1]\le4d\sqrt\ell\). For each coordinate enlarge \(S\) to the event of its own crossing and use the overshoot and subsequent unit increments just estimated. Hence, since \(y+\ell b=0\),
+\begin{equation}\label{eq:stage2}
+ \E[\one_S |X_\ell|_1]\le5d\ell^{3/2},\qquad
+ \E[\one_S |V_\ell|_1]\le |b|_1+4d\sqrt\ell .
+\end{equation}
+
+\emph{Probability of a miss.}
+Let \(p_n(z)\) be the probability that a standard Gaussian random walk starting at \(z>0\) stays positive through step \(n\). At step \(2n\), paths still positive with endpoint at most \(\sqrt n\) have probability at most \(p_n(z)/\sqrt{2\pi}\), by conditioning at step \(n\) and using the Gaussian density over the next \(n\) steps without a survival restriction. The complementary surviving paths have probability at most \((z+2)/\sqrt n\). Indeed the first moment on survival is at most \(z+2\) by the signed stopped martingale and the overshoot estimate. It follows that
+\[
+ p_{2n}(z)\le \frac{p_n(z)}{\sqrt{2\pi}}+\frac{z+2}{\sqrt n}.
+\]
+For powers of two this gives \(p_n(z)\le6(z+2)/\sqrt n\) by induction, since \(6/\sqrt{2\pi}+1<6/\sqrt2\). For general \(n\) use the preceding power of two, losing at most \(\sqrt2\). As \(m_0\ge\kappa^{2/3}/2\), a coordinate misses with probability at most
+\(12\kappa^{-1/3}(|u_i-b_i|/\sqrt\ell+2)\), also valid when the initial gap is zero.
+The probability of failing the position test is bounded by
+\(h_0(|u|_1+3|b|_1+7d\sqrt\ell)/\ell^{3/2}\)
+by \eqref{eq:stage1} and Markov's inequality. Summing gives
+\begin{equation}\label{eq:stage3}
+ \PP(S^c)\le32\kappa^{-1/3}
+ \left(|u|_1/\sqrt\ell+|y|_1/\ell^{3/2}+d\right).
+\end{equation}
+
+\emph{Geometric stages.}
+Use the \(J\) successive lengths \(\ell_j=L\,2^{-j}/(1-2^{-J})\), \(1\le j\le J\). At the end of a failed stage, use the unit rule for the rest of the gap. Write \(G_j\) for success through \(j\), with \(G_0\) sure. Let \(y_j,u_j\) be the expectations of the end position and velocity norms weighted by \(\one_{G_j}\), with \(y_0=|x|_1,\ u_0=|v|_1\). By conditioning at the stage start, \eqref{eq:stage2} gives
+\[
+ y_j\le 5d\ell_j^{3/2},\qquad
+ u_j\le y_{j-1}/\ell_j+4d\sqrt{\ell_j}.
+\]
+In particular \(u_1\le2|x|_1/L+4d\sqrt L\) and \(u_j\le19d\sqrt{\ell_j}\) for \(j\ge2\). For times in stage \(j\), the velocity norm weighted by \(\one_{G_{j-1}}\) has expectation at most
+\[
+ D_j=u_{j-1}+2y_{j-1}/\ell_j+7d\sqrt{\ell_j}
+\]
+by \eqref{eq:stage1}. Here \(D_1\le |v|_1+4|x|_1/L+7d\sqrt L\),
+\(D_2\le2|x|_1/L+4d\sqrt L+36d\sqrt{\ell_2}\), and
+\(D_j\le63d\sqrt{\ell_j}\) for \(j\ge3\).
+At any fixed time in stage \(j\), the contribution of first failures at an earlier stage \(i\) is at most \(D_i+2d\sqrt L\,\PP(G_{i-1}\setminus G_i)\) per such stage, by the unit rule thereafter. Since \(\sum_{i=2}^J\sqrt{\ell_i}\le(1+\sqrt2)\sqrt L\), the full expected velocity norm at every time is at most
+\(
+ |v|_1+6|x|_1/L+200d\sqrt L.
+\)
+Integration gives \eqref{eq:gap1}.
+
+To sum \eqref{eq:stage3} over first failures, note that
+\[
+ \sum_{j=1}^J\left(\frac{u_{j-1}}{\sqrt{\ell_j}}+
+       \frac{y_{j-1}}{\ell_j^{3/2}}+d\right)
+ \le 50\left(\frac{|v|_1}{\sqrt L}+\frac{|x|_1}{L^{3/2}}+dJ\right).
+\]
+Indeed, the first term uses \(\ell_1\ge L/2\), the second is at most \(4|x|_1/L^{3/2}+24d\) by \(\ell_2\ge L/4\), and those from the third on are at most \((19\sqrt2+5\cdot2^{3/2}+1)d\) each. On \(G_J\) apply Markov's inequality using \(u_J+y_J/L\le24d\sqrt{\ell_J}\le48d\sqrt L\,2^{-J/2}\). This proves \eqref{eq:gap2}.
+\end{proof}
+
+\subsection*{Iteration with a single fixed ratio}
+
+Choose an integer \(m\ge2\). A unit interval will contain \(m\) successive pairs, each a gap followed by one child interval. Set
+\begin{align}
+ K&=8m,\qquad h=K^{-2},\qquad L=1/m-h,\qquad \eta=L^{3/2},\nonumber\\
+ R&=2048d\sqrt m,\qquad
+ J=\left\lceil2\log_2\left(384d\,m K^3/L\right)\right\rceil,\nonumber\\
+ \kappa&\ge \kappa_m:=\big[12800d\,m(J+365)\big]^3 .
+ \label{eq:fixratio}
+\end{align}
+Here \(L\) is the gap length, \(h\) the child length. In particular \(1/(2m)\le L\le1/m\) and \(K^2L=64m-1\). The return rule of Lemma~\ref{lem:reset} uses these same \(J,\kappa,L\) in the coordinates of every parent at every depth.
+
+Let \(s_i=(i-1)/m+L\) be the start of child \(i\), and define time sets
+\[
+ \mathcal T_0=[0,1],\qquad
+ \mathcal T_n=\bigcup_{i=1}^m(s_i+h\mathcal T_{n-1}).
+\]
+With \(M=4(2+4d)\), we show by induction that for each \(n\ge0\) there is a simple rule, Borel in the observations and initial state with a common finite partition, such that for \(|x|_1+|v|_1\le\eta\),
+\begin{align}
+ \E_{x,v}(|X_1|_1+|V_1|_1)&\le R,\label{eq:ind1}\\
+ \E_{x,v}\int_{\mathcal T_n}\one_{\{|X_t|_1<M K^{-3n},\ |V_t|_1<M K^{-n}\}}\dd t
+ &\ge \tfrac12(3mh/4)^n.\label{eq:ind2}
+\end{align}
+For \(n=0\) take the unit rule and use Markov's inequality. Indeed \eqref{eq:paths} gives
+\(
+ \E_{x,v}(|X_t|_1+|V_t|_1)\le |x|_1+2|v|_1+4d
+\)
+for the unit rule up to time one.
+
+At positive depth run the gap rule. At \(s_i\), if
+\begin{equation}\label{eq:entry}
+ K^3|X_{s_i}|_1+K|V_{s_i}|_1\le\eta ,
+\end{equation}
+apply the depth \(n-1\) rule in the child to \((K^3X_{s_i+hr},K V_{s_i+hr})\), \(0\le r\le1\). These have exactly the required dynamics by Brownian scaling, using the fresh increments \(K(W_{s_i+hr}-W_{s_i})\). After a child proceed to the next gap regardless of events internal to that child. If \eqref{eq:entry} fails, use the unit rule for the rest of this parent interval. The finite deterministic partitions at all nodes can be refined together. Each action is still diagonal with entries in \(\{1,\kappa\}\).
+
+Let \(A_i\) be the event that child \(i\) is invoked, \(A_0\) the sure event, and \(B_i=A_{i-1}\setminus A_i\) the first failure of \eqref{eq:entry}. These event symbols are local to this argument. Denote the state at the start of gap \(i\) by \((\widehat X_i,\widehat V_i)\), using \(i=m+1\) for the terminal state. By conditioning at each child's start, \eqref{eq:ind1} at depth \(n-1\) yields
+\begin{equation}\label{eq:childend}
+ \E[\one_{A_i}(K^3|\widehat X_{i+1}|_1+K|\widehat V_{i+1}|_1)]
+ \le R\,\PP(A_i).
+\end{equation}
+
+On \(B_i\) the unit rule applies after \(s_i\). Thus by \eqref{eq:gap1},
+\begin{align*}
+ \E[\one_{B_i}(|X_1|_1+|V_1|_1)]
+ &\le \E\left[\one_{A_{i-1}}\left(4|\widehat V_i|_1+
+                 26|\widehat X_i|_1/L+800d\sqrt L\right)\right]\\
+ &\qquad+4d\,\PP(B_i).
+\end{align*}
+Indeed at \(s_i\) bound the state terms by \(2(|V_{s_i}|_1+|X_{s_i}|_1/L)\), enlarge their event to \(A_{i-1}\), and condition at the gap start.
+The first two terms inside the expectation cost at most \(26\sqrt L\) for \(i=1\) by the input bound. For \(i\ge2\) they cost at most \(4R/K\) by \eqref{eq:childend}, since \(26/(K^3 L)\le4/K\). Sum over the disjoint \(B_i\) and add the contribution of \(A_m\) from \eqref{eq:childend}. The total is at most
+\[
+ (26+800dm)\sqrt L+4d +\frac{4(m-1)+1}{K}R
+ \le 830d\sqrt m+R/2\le R.
+\]
+This proves \eqref{eq:ind1} including all exceptional trajectories.
+
+For the probabilities of missing \eqref{eq:entry}, sum the second estimate of Lemma~\ref{lem:reset} over the gaps that are reached, with \(a=\eta K^{-3}\). This threshold suffices since \(L\le1\). The sum of the first terms in \eqref{eq:gap2} is at most
+\(
+ 48d\,m K^3 2^{-J/2}/L\le1/8.
+\)
+For the other terms, \eqref{eq:childend} gives
+\[
+ \sum_{i=1}^m\E\left[\one_{A_{i-1}}
+ \left(\frac{|\widehat V_i|_1}{\sqrt L}+\frac{|\widehat X_i|_1}{L^{3/2}}\right)\right]
+ \le 1+\frac{(m-1)R}{K\sqrt L}\le365d\,m .
+\]
+Here the first input contributes at most one and \(K^2L\ge1\). Thus the sum of the second terms is at most \(1600\kappa^{-1/3}d\,m(J+365)\le1/8\). We conclude \(\sum_i\PP(B_i)\le1/4\) and \(\PP(A_i)\ge3/4\) for every \(i\).
+Restricting to \(A_i\) and conditioning at the child start, its contribution in \eqref{eq:ind2} is at least
+\(
+ h\PP(A_i)(3mh/4)^{n-1}/2
+\)
+by induction. Summation proves \eqref{eq:ind2}.
+
+\subsection*{Consequence for the exponent}
+
+Start at zero. The target in \eqref{eq:ind2} has volume \(C(d,M)\beta^n\), and occupation at least \(\rho^n/2\), where
+\[
+ \beta=\frac{m}{K^{4d+2}},\qquad \rho=\frac{3m}{4K^2}.
+\]
+Indeed \(\mathcal T_n\) has length \((mh)^n\). Delete its finitely many interval endpoints, which have zero occupation. Choose a smooth \(0\le g_n\le1\) compactly supported in the resulting open target, with \(\mu^1(g_n)\ge \rho^n/4\), by inner regularity. Lemma~\ref{lem:transfer} with \(\varepsilon=\beta^{n/p}\) gives normalized admissible examples with
+\[
+ \|(\K_{A_n}u_n)^+\|_p\le C(d,\kappa,p)\left(\frac{\beta^{1/p}}{\rho}\right)^n .
+\]
+This tends to zero for \(p<\log(1/\beta)/\log(1/\rho)\). In particular, directly from the construction,
+\begin{equation}\label{eq:lowerK}
+ \boxed{\quad
+ \pc(d,\kappa)\ \ge\
+ \frac{(4d+1)\log K+\log 8}{\log K+\log(32/3)}
+ \qquad(\kappa\ge\kappa_m,\ K=8m).\quad}
+\end{equation}
+For each \(m\), the depth \(n\) went to infinity at a single fixed ratio. Only now let \(m\to\infty\). The right side tends to \(4d+1\). Also \(\kappa_m=O_d(m^3(1+\log m)^3)\), giving the lower bound \(4d+1-O_d(1/\log\kappa)\) for large \(\kappa\) by taking \(m=\lfloor\kappa^{1/4}\rfloor\).
+
+For a fully explicit violation choose \(m=2^{14d-6}\). Then \(8K=64m=2^{14d}>(32/3)^{4d}\), so \eqref{eq:lowerK} is strictly greater than \(4d\). From \(1/L\le2m\) we get \(J\le142d\), hence \(J+365\le512d\). Therefore
+\[
+ \kappa_m^{1/3}\le12800\cdot512\,d^2\,2^{14d-6}
+ \le 2^{14d+17}d^2\le2^{32d}.
+\]
+This proves Theorem~\ref{thm:counter}, including the example \(\kappa=2^{96d}\). The comparison is with the full variable-trace class of \cite[Conjecture 1.3(c)]{LMM}. The two-value restriction here concerns the diagonal controls. The smooth coefficients in the normalized examples can be diagonal, allowing intermediate values. For Borel examples one can choose each diagonal entry to be \(1\) or \(\kappa\) by maximizing against the corresponding diagonal derivative of the final \(u_n\). This only decreases the required source.
+
+
+\appendix
+\section{The coefficient obstruction on a compact quotient}\label{sec:periodic}
+
+Here the competitors are probability measures on one compact space satisfying a linear conservation law and matrix inequalities. There is no pole, source, initial datum or boundary. This gives an alternative to the finite optimizations in \eqref{eq:recursion} and is useful for constructing obstructions by local perturbations.
+
+\subsection*{The periodic problem}
+Use coordinates \(z=(s,y,w)\) with the product
+\[
+ (a,b,c)\circ(s,y,w)=(a+s,b+y+sc,c+w).
+\]
+Left translations preserve \(Y=\partial_s+w\cdot\nabla_y\), the fields \(\partial_{w_i}\), and Lebesgue measure. Identify points related by left translations with \((a,b,c)\in\Gamma=2\mathbb Z\times\mathbb Z^d\times\mathbb Z^d\). This is a subgroup. Denote the quotient by \(\mathcal X\) and the projection by \(\pi\). A half-open fundamental box is
+\(
+ F=[0,2)\times[0,1)^d\times[0,1)^d
+\)
+with normalized volume \(\nu=dz/2\). Indeed one reduces time and velocity modulo their periods and then position, accounting for the shear \(sc\). Smooth functions on the quotient are smooth functions invariant under these translations.
+
+Vary a probability measure \(m\) and a symmetric matrix measure \(P\) on \(\mathcal X\) satisfying
+\begin{equation}\label{eq:cone}
+ m I\le P\le\kappa m I,\qquad
+ \int_{\mathcal X} Y\phi\dd m+\int_{\mathcal X}D_w^2\phi:dP=0
+ \quad\text{for all smooth }\phi\text{ on }\mathcal X .
+\end{equation}
+The inequalities mean \(dP=B\,dm\) with \(B\in\A\) almost everywhere for \(m\). The constant pair \((\nu,\nu I)\) is feasible by integration over a period, or invariance of volume under the flows of \(Y,\partial_{w_i}\).
+For \(n\ge1\), define
+\begin{align}
+ V_n&=\inf\{\nu(E):E\subset\mathcal X\text{ Borel},\
+           m(E)\ge 2^{-n}\text{ for a pair in \eqref{eq:cone}}\},\nonumber\\
+ \Theta_d(\kappa)&=\limsup_{n\to\infty} n^{-1}\log_2(1/V_n).
+ \label{eq:theta}
+\end{align}
+
+\begin{theorem}\label{thm:periodic}
+All \(V_n>0\), \(1\le\Theta_d(\kappa)<\infty\), and
+\[
+ \boxed{\quad\pc(d,\kappa)=\max\{2d+1,\Theta_d(\kappa)\},\qquad
+ \Delta_d(\kappa)=(\Theta_d(\kappa)-2d-1)^+.\quad}
+\]
+In particular \(\Theta_d(1)=1\).
+\end{theorem}
+
+\subsection*{Control of every periodic pair}
+
+Suppose \(\ABP_p\) holds. We claim that for every feasible pair,
+\begin{equation}\label{eq:perLp}
+ \int |f|\dd m\le C_p\|f\|_{L^p(\nu)}.
+\end{equation}
+Lift the pair periodically to all of space-time, denoting the lifts by the same symbols. The identity \eqref{eq:cone} holds for compactly supported smooth tests there, by summing their left translates over \(\Gamma\) to form a periodic test. On any bounded time slab the mass of \(m\) in \(|y|+|w|\le R\) is \(O((1+R)^{2d})\), by counting translated boxes intersecting it. The same holds for the total variation of \(P\).
+
+Take a nonnegative smooth \(g\) compactly supported in a fixed open box containing \(\overline F\) in the covering space. Let \(U(z)\) be the supremum, over simple finite-action rules starting at \(z\), of the expected integral of \(g\) at all subsequent times. Only bounded horizons are needed on each fixed starting slab. This is a bounded continuous function. Indeed using the same rule as a function of Brownian increments at two nearby starting points changes the positions by their initial difference plus elapsed time times the velocity difference, and changes the time argument by a translation. The smoothness of \(g\) gives local equicontinuity of all rewards, using a common finite horizon on compact time slabs.
+On such a slab, Lemma~\ref{lem:transfer} and \(\ABP_p\) give \(U(z)\le C\|g\|_p\), uniformly in the starting phase point. To apply the lemma translate the start to zero by \eqref{eq:scaling} with \(R=1\), use a common horizon longer than needed and cut off \(g\) within the open time interval, taking the cutoff to one by bounded convergence.
+
+We also have the decay bound, on each such slab,
+\begin{equation}\label{eq:Udecay}
+ 0\le U(s,y,w)\le C\|g\|_p e^{-c(|y|^2+|w|^2)}.
+\end{equation}
+Indeed the velocity change from the start, over a fixed horizon \(H_0\), has a supremum with Gaussian tails. For one coordinate the conditional mean of the terminal exponential dominates its value at any earlier observation by Jensen, and its initial expectation is at most \(\exp(\kappa\theta^2 H_0)\) for exponent \(\theta\), by successive Gaussian conditioning. Sum over disjoint first grid crossings of a level, optimize \(\theta\), and use continuity and both signs. If the path reaches a fixed bounded open box containing the support, both \(|w|\) and \(|y|\) must be bounded by a constant times one plus that supremum, by integrating velocity. At the first observed hit the remaining conditional expected reward is at most \(C\|g\|_p\). Refining the observation grid as in \eqref{eq:hit} proves \eqref{eq:Udecay}.
+
+For a constant \(B\in\A\) let \(\mathscr P_h^B\) advance time by \(h\) and phase by \eqref{eq:gaussian}. Concatenation gives
+\begin{equation}\label{eq:dynamic}
+ U\ge \mathscr P_h^B U+\int_0^h\mathscr P_a^B g\dd a .
+\end{equation}
+For justification, on a large compact set of possible phase points after the first step, finitely many continuation rules approximate the supremum to any prescribed accuracy, by the equicontinuity above. Choose the best of these measurably, refine their finitely many partitions together, and use the unit rule outside. The contribution of the complement tends to zero with its Gaussian probability.
+
+Smooth \(U,g\) by averaging their values at \(\zeta\circ z\) against a nonnegative smooth probability kernel in \(\zeta\) supported within \(\epsilon\) of zero. This operation commutes with \(\mathscr P_h^B\), whose increments are right multiplications, and thus preserves \eqref{eq:dynamic}. It gives smooth functions \(U_\epsilon,g_\epsilon\) converging locally uniformly to the originals. In fact in the integration variable \(z'=\zeta\circ z\) the kernel has arguments
+\((s'-s,y'-y-s(w'-w),w'-w)\). On bounded time slabs the derivatives of \(U_\epsilon\) therefore have Gaussian decay for fixed \(\epsilon\), and \eqref{eq:Udecay} holds for \(U_\epsilon\) uniformly for \(\epsilon\le1\), with adjusted constants.
+Differentiating \eqref{eq:dynamic} at \(h=0\) gives the simultaneous inequalities
+\[
+ -YU_\epsilon-B:D_w^2U_\epsilon\ge g_\epsilon,\qquad B\in\A .
+\]
+For a fixed nonnegative smooth compact time cutoff \(\chi\) equal to one on the time projection of the entire test box, test the lifted identity by \(\chi U_\epsilon\). Spatial cutoffs can be sent to infinity using the polynomial mass bound and Gaussian decay, including for the drift terms. Consequently
+\[
+ \int\chi g_\epsilon\dd m\le\int\chi' U_\epsilon\dd m\le C\|g\|_p .
+\]
+Let \(\epsilon\downarrow0\). The resulting bound on all such \(g\) gives an \(L^{p/(p-1)}\) density of the lifted \(m\) on the open box, by duality (here \(p>1\)). Restrict to \(F\) to get \eqref{eq:perLp}. In particular \(V_n\ge c_p 2^{-np}\). Since the constant pair gives \(V_n\le 2^{-n}\), Theorem~\ref{thm:main} yields \(1\le\Theta_d(\kappa)\le\pc(d,\kappa)<\infty\).
+
+\subsection*{From a point start to a periodic law}
+
+Conversely, let \(p>\max(2d+1,\Theta_d(\kappa))\) and choose
+\(\Theta_d(\kappa)<r_0<r<p\). By \eqref{eq:theta}, \(V_n\ge c 2^{-nr_0}\). Taking \(n\) with \(2^{-n}\le m(E)\le 2^{1-n}\) if \(m(E)>0\) gives \(m(E)\le C\nu(E)^{1/r_0}\). The level integral used in \eqref{eq:layer} now gives
+\begin{equation}\label{eq:r}
+ \int |f|\dd m\le C_r\|f\|_{L^r(\nu)}
+ \quad\text{uniformly over \eqref{eq:cone}}.
+\end{equation}
+
+Fix any simple rule from zero on \([0,1]\), with law of the underlying Brownian motion denoted by \(\PP\). For each \((x,v)\in[0,1)^{2d}\) choose a deterministic acceleration \(b_s\) equal to \(-16x-6v\) on \([0,1/4)\), \(16x+2v\) on \([1/4,1/2)\), and zero thereafter.
+The deterministic path
+\[
+ \dot\xi=\zeta,\qquad \dot\zeta=b_s,\qquad
+ (\xi(0),\zeta(0))=(x,v)
+\]
+is identically zero from time \(1/2\) on. Indeed at \(1/2\) the two acceleration contributions to position have factors \(3/32,1/32\) and to velocity both have factor \(1/4\).
+The shifted path \((\widetilde X,\widetilde V)=(X+\xi,V+\zeta)\) thus has this new start and agrees with the original path on \([1/2,1]\).
+
+There is a change of probability under which the shifted path is itself given by a simple rule. Refine the time partition to contain both acceleration changes, let its lengths be \(h_j\), and put \(\theta_j=(2B_j)^{-1/2} b_j\) on each part, with \(B_j,b_j\) the matrix and acceleration in force. Set
+\[
+ Z=\prod_j\exp\big(-\theta_j\cdot\Delta W_j-\tfrac12|\theta_j|^2 h_j\big),
+ \qquad d\mathbb Q_{x,v}=Z\,d\PP .
+\]
+Successive conditioning gives \(\E Z=1\) and
+\(\E Z^a\le C_{a,d}\) for every real \(a\), since \(|\theta_j|\le C_d\) and the conditional moment factor is \(\exp((a^2-a)|\theta_j|^2 h_j/2)\).
+Write \(\theta(u)=\theta_j\) on step \(j\). Under \(\mathbb Q_{x,v}\) the path \(W_s+\int_0^s\theta(u)\,du\) is Brownian. Indeed the factors after a given step have conditional mean one, and on that step the tilt shifts the Gaussian increment mean by \(-h_j\theta_j\). Subdividing the step shows the same for every intermediate increment, giving the Brownian finite-dimensional laws and independence from the past. The original path can be recovered from the changed one recursively since the shift on a step is known at its start. Thus the decisions for \((\widetilde X,\widetilde V)\) are Borel functions of the new past and the acceleration cancels. This argument uses only finitely many Gaussian tilts.
+
+Extend this shifted rule by the unit rule to time two. Its phase at time two, reduced to \([0,1)^{2d}\) by the lattice, gives a Borel transition kernel \(K\) from the starting phase. Borel dependence follows from the displayed construction using the original Brownian path and weight \(Z\). Because the last step is unit diffusion of length one, this kernel dominates \(c\) times uniform phase volume for some \(0<c<1\). At time two the phase lattice is the standard integer lattice and every translate of the fixed nondegenerate Gaussian, reduced modulo it, has a common positive density lower bound by considering a nearest translate.
+
+There is consequently an invariant start law \(\lambda\). Explicitly, if
+\(K=c\,\lambda_0+(1-c)K_1\), with \(\lambda_0\) uniform, take
+\(\lambda=c\sum_{j\ge0}(1-c)^j\lambda_0 K_1^j\).
+From this start, projecting the occupation over \([0,2]\) and dividing by two gives a probability measure \(m\) on \(\mathcal X\). Weight the same occupation, also divided by two, by the step matrices to obtain \(P\). This pair satisfies \eqref{eq:cone}. Indeed \eqref{eq:generator} integrates the left side to one half of the mean difference of the test at the two endpoints, zero by invariance. The periodic test and its derivatives \(Y\phi,D_w^2\phi\) are bounded, so the identity follows by stopping on increasing phase boxes and using dominated convergence.
+
+Write \(b=p/r>1\), \(b'=b/(b-1)\), and \(\Xi_s=(X_s,V_s)\). For any nonnegative \(g\) on the time slab \([1/2,1]\) and all phase space, Hölder on \(ds\,d\mathbb Q_{x,v}\) gives
+\begin{equation}\label{eq:tilt}
+ \left(\E_{\PP}\int_{1/2}^1 g(s,\Xi_s)\dd s\right)^b
+ \le C\ \E_{\mathbb Q_{x,v}}\int_{1/2}^1
+       e^{-\delta|\Xi_s|^2} g(s,\Xi_s)^b\dd s
+\end{equation}
+for fixed small \(\delta>0\). In fact the second Hölder factor before raising to power \(b\) uses
+\[
+ \E_{\mathbb Q_{x,v}}\int_{1/2}^1 Z^{-b'}e^{\delta b'|\Xi_s|^2/b}\dd s
+ =
+ \E_{\PP}\int_{1/2}^1 Z^{1-b'}e^{\delta b'|\Xi_s|^2/b}\dd s\le C
+\]
+by Cauchy--Schwarz, the moment bound on \(Z\), and the Gaussian tails from Lemma~\ref{lem:finite}. The constants are uniform in the start and the original rule.
+
+On this time interval the shifted and original phases coincide. Average \eqref{eq:tilt} over \(\lambda\), and periodize \(e^{-\delta|(y,w)|^2}g(s,y,w)^b\) by summing all its left translates, extending \(g\) by zero at other times. Call the resulting function \(f\). The averaged right side is at most \(2C\int f\dd m\). Moreover
+\[
+ \|f\|_{L^r(\nu)}^r\le C_{d,\delta,r}\int |g|^{br}\dd s\dd y\dd w .
+\]
+Indeed the sum of Gaussian weights over the phase lattice \((y+\ell+sn,w+n)\), \(\ell,n\in\mathbb Z^d\), is uniformly bounded by summing first in \(\ell\) and then in \(n\). Apply weighted Hölder to this sum and unfold the integral. As \(br=p\), \eqref{eq:r} and \eqref{eq:tilt} yield a uniform \(L^p\) bound for the expected reward on \([1/2,1]\) from zero.
+
+Rescale to \([h/2,h]\) by \eqref{eq:scaling} with \(R=\sqrt h\). The bound acquires the factor \(h^{1-N/(2p)}\), summable over \(h=2^{-j}\), \(j\ge0\). Hence \eqref{eq:layer} holds and Section~\ref{sec:suff} proves \(\ABP_p\). This proves the maximum formula.
+
+\subsection*{The case of one allowable matrix}
+If \(\kappa=1\), \eqref{eq:cone} says \(m\) is invariant for the Gaussian semigroup \(\mathscr P_h^I\). To see this, apply the identity to \(\mathscr P_h^I\phi\), a smooth periodic function for smooth periodic \(\phi\) by the Gaussian formula, and differentiate \(\int\mathscr P_h^I\phi\dd m\) in \(h\). Its derivative is zero. The differentiation follows on the compact quotient from the generator expansion, or on a fundamental box by Gaussian domination. The time marginal is uniform by testing with functions of time. The operator \(\mathscr P_2^I\) preserves each time fiber, with a uniform positive lower density bound on that compact phase torus by the nearest-translate argument above (the shears are bounded for \(0\le s<2\)). It preserves uniform phase volume, since the free shear over time two maps the phase lattice onto itself with determinant one and Gaussian translation preserves uniform volume. Splitting off a positive uniform part as above shows that iterates on each fiber approach the uniform average of any continuous test, uniformly in the fiber and the starting point. Indeed the remaining probability kernel also preserves uniform volume, and its weight after \(k\) iterations is \((1-c)^k\). Invariance now gives \(m=\nu\). Thus \(V_n=2^{-n}\) and \(\Theta_d(1)=1\), completing the proof of Theorem~\ref{thm:periodic}.
+
+
+\section{An explicit region with no excess}\label{sec:moderate}
+We can evaluate the formula throughout the following region, which enlarges the near-identity range obtained from the auxiliary flow.
+\begin{equation}\label{eq:moderate}
+ \frac{\kappa-1}{\kappa+1}<\frac{\sqrt5}{3\sqrt d}
+ \quad\Longrightarrow\quad \pc(d,\kappa)=2d+1.
+\end{equation}
+We prove this using a quadratic Fourier estimate. Its one-dimensional equality profile will also give a lower bound in Appendix~\ref{sec:scalar}.
+
+\paragraph{A weighted inequality.}
+Put \(a=2/3\), and for \(b\ge0\) let
+\[
+ z=y^3/3+b^2 y,\qquad w_b(z)=\frac{1}{y^2+b^2}.
+\]
+For any locally absolutely continuous complex \(u\) with \(u,u'\in L^2(w_b\,dz)\), we claim
+\begin{equation}\label{eq:weight}
+ \left|\Re\int w_b u'\overline u\,dz\right|
+ \le a\|u\|_{L^2(w_b)}\|u'\|_{L^2(w_b)}.
+\end{equation}
+First \(w_0\) is proportional to \(w=|z|^{-a}\). Define
+\[
+ h(z)=\int_0^\infty s^{a/2}e^{-s-z^2/(4s)}\,ds,\qquad g=h-h'.
+\]
+Then \(h\) is even, \(h'=O(z)\) near zero, and \(h''=h+(1+a)h'/z\) off zero by integrating the \(s\)-derivative of the integrand. Indeed \(h'(z)/z=-\frac12\int_0^\infty s^{a/2-1}e^{-s-z^2/(4s)}ds\) extends continuously to zero, giving \(h\in C^2\). To see \(h>|h'|\) for \(z>0\), substitute \(s=(z/2)e^t\) in \(h,-h'\). Their integrals have the same positive prefactor and weight \(e^{-z\cosh t}\), multiplying \(\cosh((1+a/2)t)\) and \(\cosh(at/2)\) respectively after symmetrization. Thus \(g>0\), using parity also at negative arguments. The integral and its first two derivatives decay exponentially at infinity, as is seen by splitting the exponential in half and using \(s+z^2/(4s)\ge|z|\).
+The equation gives
+\[
+ -g''+(a/z)g'+g=g/z,\qquad g'(0)=g(0)/a.
+\]
+With \(m=g'/g\), it follows that \((w(m-1/a))'=w(1-m^2)\) off zero. The derivative is integrable near zero and the two one-sided limits agree since \(m(z)-m(-z)=O(|z|)\) by parity of \(h,h''\) and the order of \(h'\). Hence for compactly supported \(u\), integration by parts yields
+\[
+ \int w\left(|u'|^2+|u|^2-\frac{2}{a}\Re(u'\overline u)\right)
+ =\int w|u'-m u|^2\ge0.
+\]
+Cutting off at infinity, reflecting and replacing \(u(z)\) by \(u(\lambda z)\) give
+\[
+ \frac{2}{a}\left|\Re\int w u'\bar u\right|
+ \le\lambda\|u'\|_{L^2(w)}^2+\lambda^{-1}\|u\|_{L^2(w)}^2
+ \qquad(\lambda>0).
+\]
+Minimizing proves \eqref{eq:weight} for \(b=0\). Moreover, for \(u=g\) the square vanishes at scale one by cutoff and the exponential decay. Thus the right side is minimized there, and
+\begin{equation}\label{eq:critical-profile}
+ \int wg^2=\int w(g')^2,\qquad
+ \int wgg'=a\int wg^2 .
+\end{equation}
+
+For other \(b\), \(w_b\) is an average of translates of \(w_0\). To see this, its Fourier transform is
+\[
+ |\zeta|^{-1/3} A(b^2|\zeta|^{2/3}),\qquad
+ A(r)=\int_{\mathbb R} e^{i(y^3/3+ry)}\,dy \quad(r\ge0),
+\]
+by substitution and scaling. With symmetric cutoffs in \(y\), the rescaled oscillatory integrals are bounded uniformly for \(r\ge0\), by integration by parts on \(|y|\ge1\) using phase derivative \(y^2+r\). Thus the formula holds on the full line in distributions by domination by \(C|\zeta|^{-1/3}\). Also \(A\) is continuous, tends to zero at infinity by the same integration by parts now on the entire line for \(r>0\), and satisfies \(A''=rA\) by distributional Fourier transformation, hence classically on \((0,\infty)\). Let
+\[
+ B(r)=\int_0^\infty u^{-2/3}e^{-u-r^3/(9u)}du .
+\]
+Differentiation and integration of the \(u\)-derivative of the integrand give \(B''=rB\) for \(r>0\). Also \(0<B(0)<\infty\), and \(B\) tends to zero by dominated convergence. Hence \(A(r)=A(0)B(r)/B(0)\), since the difference vanishes at zero and infinity and cannot have an interior positive maximum or negative minimum. The ratio \(B(b^2|\zeta|^{2/3})/B(0)\) is an average of Gaussian characteristic functions \(e^{-b^6\zeta^2/(9u)}\) with probability density \(u^{-2/3}e^{-u}/B(0)\). This proves the translate assertion by testing against Schwartz functions and averaging, justified by the same frequency bound. Apply \eqref{eq:weight} for almost every translated weight and use Cauchy--Schwarz in the mixture.
+
+\paragraph{A tensor estimate.}
+On all of space-time let \(R,S\) be real \(L^2\) fields, scalar and symmetric matrix respectively, satisfying
+\[
+ (\partial_s+w\cdot\nabla_y)R=\sum_{i,j}\partial_{w_iw_j}S_{ij}.
+\]
+In Fourier variables \((\tau,\xi,\eta)\) let \(\widehat U=\eta^T\widehat S\eta/|\eta|^2\). We have
+\[
+ i\tau\widehat R-\xi\cdot\nabla_\eta\widehat R=-|\eta|^2\widehat U.
+\]
+For \(\xi\ne0\) write \(\eta=\ell\xi/|\xi|+\eta_\perp\) and use \(z=\ell^3/3+b^2\ell\) with \(b=|\eta_\perp|\). On almost every such line,
+\[
+ u=e^{-i\tau\ell/|\xi|}\widehat R,\qquad
+ |\xi|u'(z)=e^{-i\tau\ell/|\xi|}\widehat U.
+\]
+Indeed the Fourier equation gives local absolute continuity in \(\ell\) on almost every line by testing along lines with a countable dense family of smooth compactly supported functions, initially on bounded sets away from \(\xi=0\). At \(b=0\) continuity and local integrability of the displayed derivative in \(dz\) extend the identity through zero. As \(d\ell=w_b dz\), \eqref{eq:weight}, Cauchy--Schwarz and Plancherel imply \(|\int RU|\le a\|R\|_2\|U\|_2\). Thus for \(\lambda>0\), with the Frobenius norm,
+\begin{equation}\label{eq:tensor}
+ \|S-\lambda R I\|_2^2\ge \|U-\lambda R\|_2^2
+ \ge (1-a^2)\lambda^2 \|R\|_2^2 .
+\end{equation}
+
+\paragraph{Application to the simple rules.}
+Extend a rule by \(I\) beyond time one. Its law \(\rho\) and matrix-weighted law \(\Sigma\), integrated in time, satisfy the tensor equation for positive times by the generator identity, and \(\rho I\le\Sigma\le\kappa\rho I\). First smooth both fields by averaging their pushforwards under
+\[
+ (s,y,w)\mapsto (s+t,y+x+sv,w+v)
+\]
+against a smooth nonnegative probability density in \((t,x,v)\) supported arbitrarily near zero. These maps preserve the equation. The smeared fields, denoted by the same symbols, are bounded on compact time intervals, retain the matrix bound and have scalar mass at most one per time. They solve the same equation for \(s>1/8\) for sufficiently small shifts. Uniform \(L^2\) bounds pass to the original fields by weak compactness.
+
+For \(0\le\chi\le1\) smooth compactly supported in \((1/8,2)\), set \(\lambda=(1+\kappa)/2\), and let \(W\) be the causal whole-space potential of \(\chi'\rho\) for \(\partial_s+w\cdot\nabla_y-\lambda\Delta_w\). Specifically, \(W(s)=\int_{-\infty}^s(P^{\lambda I}_{s-u})^*[\chi'(u)\rho(u)]\,du\), where the star denotes the adjoint on phase densities. The generator identity tested on compactly supported functions gives \((Y-\lambda\Delta_w)W=\chi'\rho\) by integration, and the bound below puts \(W\) in \(L^2\). Use \eqref{eq:tensor} with \(R=\chi\rho-W\), \(S=\chi\Sigma-\lambda W I\). Since \(|\Sigma-\lambda\rho I|\le \sqrt d(\kappa-1)\rho/2\), the strict condition in \eqref{eq:moderate} lets us absorb the \(\|\chi\rho\|_2\) term after using \(\|R\|_2\ge\|\chi\rho\|_2-\|W\|_2\). We obtain
+\[
+ \|\chi\rho\|_2\le C\|W\|_2
+ \le C\big(\epsilon\|\chi'\rho\|_2+\epsilon^{1/2-d}\|\chi'\rho\|_1\big)
+ \quad(\epsilon>0).
+\]
+The second estimate follows by splitting the kernel at elapsed time \(\epsilon\). The short-time part uses the phase \(L^2\) contraction of Gaussian convolution composed with a measure-preserving shear. For the complementary times the phase kernel from a point has \(L^2\) norm \(C_{d,\kappa}t^{-d}\) by \eqref{eq:gaussian}, whose square integrates from \(\epsilon\) to infinity to \(C_{d,\kappa}\epsilon^{1-2d}\). Minkowski gives the bound and in particular the required \(L^2\) property of \(W\).
+
+Set \(I_j=[1/4+2^{-j}/4,3/2-2^{-j}/2]\), \(j\ge0\). Choose \(\chi_j=1\) on \(I_j\), supported in the interior of \(I_{j+1}\), with total variation two and \(|\chi_j'|\le C2^j\). Taking \(\epsilon=c2^{-j}\) for small fixed \(c\) gives
+\[
+ \|\rho\|_{L^2(I_j\times\mathbb R^{2d})}
+ \le 2^{-d-1}\|\rho\|_{L^2(I_{j+1}\times\mathbb R^{2d})}
+ + C2^{(d-1/2)j}.
+\]
+Iterating for the smeared fields and then taking the smoothing limit gives a uniform \(L^2\) bound on \([1/2,1]\). Scaling yields the bound \(C h^{1/2-d}\) on \([h/2,h]\). Interpolation with mass \(h\) bounds the \(q\)-th power integral there by \(C h^{1-2d(q-1)}\), summable on dyadic intervals for \(1<q<1+1/(2d)\). Hence \(G(b)\le C_q b^{1-1/q}\) for all these \(q\), proving \eqref{eq:moderate} by Theorem~\ref{thm:main}.
+
+\section{An explicit one-dimensional lower bound}\label{sec:scalar}
+
+The periodic characterization allows small oscillations satisfying the balance law to be used repeatedly. In dimension one this gives the following estimate at a specified ratio.
+\begin{proposition}\label{prop:scalar}
+For \(3\le p<6\) define
+\begin{equation}\label{eq:scalar}
+ r_p=\frac{3(p-2)}{2p},\qquad
+ L(p)=2\operatorname{arcosh}(3/2)+\frac{2\sqrt5}{3}
+ \,\frac{r_p\arccos(-r_p)}{\sqrt{1-r_p^2}} .
+\end{equation}
+If \(\log\kappa>L(p)\), then \(\pc(1,\kappa)>p\).
+In particular \(\pc(1,409)>4\) and
+\(\lim_{\kappa\to\infty}\pc(1,\kappa)\ge6\).
+\end{proposition}
+
+Use variables \((t,x,v)\) and put \(T=\partial_t+v\partial_x\), \(D_0=(-1,1)^3\). Denote normalized integration over \(D_0\) by angle brackets.
+Call \((r,\sigma)\) a perturbation if it is real, smooth, compactly supported in \(D_0\), and
+\begin{equation}\label{eq:pert}
+ Tr=\partial_{vv}\sigma.
+\end{equation}
+Both components have mean zero. Integrating \eqref{eq:pert} over phase space gives this for the first, and testing with \(v^2/2\) gives it for the second.
+
+\subsection*{Realizing the quadratic correlation}
+
+We show that for every \(c<2/3\) there is a perturbation with
+\begin{equation}\label{eq:packet}
+ \langle r^2\rangle=\langle\sigma^2\rangle=1,\qquad
+ \langle r\sigma\rangle>c .
+\end{equation}
+Consider a plane mode \(e^{ix}(R(v),S(v))\) with \(ivR=S''\). In the Fourier variable \(\eta\) dual to \(v\), using phase \(e^{-iv\eta}\), take
+\[
+ \widehat R(\eta)=g(\eta^3/3),\qquad \widehat S(\eta)=g'(\eta^3/3)
+\]
+with \(g\) from \eqref{eq:critical-profile}. Then \(\partial_\eta\widehat R=\eta^2\widehat S\). The change \(z=\eta^3/3\) gives \(d\eta\) proportional to \(|z|^{-2/3}dz\). By \eqref{eq:critical-profile} and Plancherel, the norms agree and the real part of the inner product divided by their product is \(2/3\). We may first approximate \(g\) by real smooth compactly supported functions with convergence of both function and derivative in \(L^2(|z|^{-2/3}dz)\), by cutoff at infinity and then local \(C^1\) approximation. For these approximants \(R,S\) are Schwartz with correlation arbitrarily near \(2/3\), and \(\int vR=\int v^2 R=0\) by differentiation at zero.
+
+To localize both components exactly, introduce the pairs
+\begin{align*}
+ P\phi&=\left(\partial_x^2\phi+\partial_x\partial_v T\phi+
+           \tfrac12\partial_v^2T^2\phi,\ \tfrac12 T^3\phi\right),\\
+ U\psi&=\left(\partial_v^3\psi,\ T\partial_v\psi-2\partial_x\psi\right).
+\end{align*}
+Both satisfy \eqref{eq:pert} by \([T,\partial_v]=-\partial_x\).
+On \(\phi=e^{ix}\Phi(v)\), the first amplitude of \(P\phi\) is
+\(
+ P_1\Phi=-\Phi-(v\Phi)'-\tfrac12(v^2\Phi)''.
+\)
+Its moments of orders \(0,1,2\) are \((-\int\Phi,0,0)\). Choose Schwartz \(\Phi\) with \(-\int\Phi=\int R\). Then \(R-P_1\Phi=\Psi'''\) for a Schwartz function \(\Psi\), by integrating three times from \(-\infty\) and using the vanishing moments at \(+\infty\). Thus \(P(e^{ix}\Phi)+U(e^{ix}\Psi)\) also has the correct second amplitude, since the difference from \(S\) is affine and decays.
+
+Approximate the potentials in \(v\) by smooth compactly supported ones in the Schwartz topology. Multiply them by \(\chi(t/L,x/L)\), with fixed nonzero real smooth compactly supported \(\chi\), before applying the operators. Take real parts. For the now fixed velocity supports, every term differentiating the cutoff has size \(O(L^{-1})\) and \(L^2\) norm \(O(1)\). The principal terms have squared norms divided by \(L^2\) tending to \(\|\chi\|_2^2/2\) times the squared amplitude norms, by averaging \(e^{2ix}\). The same polarization gives the real inner product. This constructs real compactly supported pairs of the desired correlation on all of space-time.
+
+The change
+\begin{equation}\label{eq:packet-change}
+ (r,\sigma)\longmapsto
+ \big(r(t/b_0,x/b_0,v),\,b_0^{-1}\sigma(t/b_0,x/b_0,v)\big),
+ \qquad b_0>0 ,
+\end{equation}
+preserves the equation and correlation and can equalize the two norms. Finally use a common kinetic dilation to fit the support inside \(D_0\), and a common multiplier to obtain \eqref{eq:packet}.
+
+\subsection*{Amplification by inserting smaller perturbations}
+
+Suppose \(\kappa>1\) and \(\ABP_p(1,\kappa)\) holds, and set \(q=p/(p-1)\), \(\beta=q/2\). For \(a>0,\ a<b<\kappa a\) put
+\[
+ \mathcal H(a,b)=\sup\langle(a+r)^q\rangle,
+\]
+where \((r,\sigma)\) ranges over perturbations satisfying
+\(0<a+r<b+\sigma<\kappa(a+r)\) everywhere. Then \(\mathcal H\) is finite, homogeneous of degree \(q\), and at least \(a^q\).
+Indeed place a fixed small kinetic dilate of the perturbation, by left translation, inside the interior of the fundamental box \(F\) in Appendix~\ref{sec:periodic}. Add the base constants \(a,b\) and extend periodically. The smooth pair obeys \eqref{eq:cone} after division of both Lebesgue densities by \(2a\), since the perturbations vanish near the cell boundary and have zero mean. By \eqref{eq:perLp} the normalized first density has uniformly bounded \(L^q\) norm. Returning to the fixed cell proves finiteness.
+
+If \(F_1\) is continuous in the open cone and \(F_1\le\mathcal H\), then every admissible perturbation of \((a,b)\) obeys
+\begin{equation}\label{eq:paste}
+ \mathcal H(a,b)\ge\langle F_1(a+r,b+\sigma)\rangle .
+\end{equation}
+Here is a direct proof. On the compact range of \(Z=(a+r,b+\sigma)\), for each base point choose a perturbation with average first-component power at least \(F_1\) there minus \(\epsilon\). By the strict cone margins and continuity, the same insertion is allowed when the base varies inside a small neighborhood, with average power at least the average of \(F_1\) on that varying base minus \(3\epsilon\). This follows by comparing both quantities to their values for the constant base, uniformly in the insertion variable. Take a finite subcover.
+
+Fill \(D_0\) up to vanishing volume by disjoint small cells of the form
+\[
+ (t,x,v)=(t_0+h^2 t',\ x_0+h^3 x'+h^2 t'v_0,\ v_0+h v'),
+ \quad(t',x',v')\in D_0 .
+\]
+Indeed take grid intervals of lengths \(2h^2,2h\) in \(t,v\), and on each such slab tile \(x-(t-t_0)v_0\) by intervals of length \(2h^3\). Discard cells not contained in \(D_0\). Those meeting the boundary have diameter \(O(h)\), so the discarded portion inside \(D_0\) has vanishing volume. Uniform continuity and the Lebesgue number of the cover ensure that the base values on each retained cell lie in one neighborhood. Insert its chosen perturbation, using the displayed coordinates. The transported perturbations preserve \eqref{eq:pert}, with common differential factor \(h^{-2}\), and have compact supports inside the cells. Their addition preserves the constraint by linearity. Summing and taking the discarded volume and \(\epsilon\) to zero proves \eqref{eq:paste}.
+
+\subsection*{The quadratic test and its angular equation}
+
+We record the implication of \eqref{eq:paste} for a positive, degree-\(q\) homogeneous function \(F_1\), twice continuously differentiable in the open cone and extending by zero to its two bounding rays. The ratio \(\mathcal H/F_1\) has a positive finite infimum \(m_*\), since on the normalization \(a+b=1\) one has \(\mathcal H\ge a^q\ge(1+\kappa)^{-q}\) and \(F_1\) is bounded. A normalized minimizing sequence has a subsequence converging to an interior point \((a_*,b_*)\).
+
+At this point, writing \(c=2/3\), the matrix
+\begin{equation}\label{eq:quadratic}
+ \mathcal Q(F_1)=\frac{1}{F_1}
+ \begin{pmatrix}
+ a^2(F_1)_{aa} & c\,ab(F_1)_{ab}\\
+ c\,ab(F_1)_{ab} & b^2(F_1)_{bb}
+ \end{pmatrix}
+\end{equation}
+must be negative semidefinite. Otherwise choose a direction \((u,v_0)\), with both entries nonzero, giving a positive quadratic form, and choose \eqref{eq:packet} with correlation sufficiently close to \(c\) that this is still true. At bases \((a,b)\) of the subsequence use relative increments \(u r,v_0\sigma\) evaluated at \((t/b_0,x/b_0,v)\), where \(b_0=a u/(b v_0)\). The actual increments after multiplication by \(a,b\) obey \eqref{eq:pert}, by \eqref{eq:packet-change}. For \(b_0<0\) the equation is still preserved and the sign of the correlation reverses. A fixed preliminary kinetic dilation keeps all the supports in \(D_0\). The relative covariance matrix consequently has diagonal entries \(u^2,v_0^2\) and off-diagonal entry \(uv_0\langle r\sigma\rangle\), all multiplied by one common factor bounded below by a positive constant. This follows by change of variables, since \(|b_0|\) stays bounded above and below. Supremum norms stay bounded.
+
+Multiply the increments by a small fixed \(\epsilon>0\). They stay in the cone uniformly near the limit point. By zero means and Taylor expansion, the average of \(F_1\) after insertion exceeds its base value by at least \(c'\epsilon^2\), \(c'>0\), uniformly along the tail of the subsequence. The uniform remainder follows by continuity of the Hessian on a compact subset. Applying \eqref{eq:paste} to \(m_*F_1\) contradicts the minimizing property. This proves the necessary test.
+
+Set \(L=\log\kappa\). To violate the test everywhere take
+\[
+ F_1(a,b)=(ab)^\beta f(t),\qquad
+ t=\log(b/a)\in(0,L),\qquad z(t)=f'(t)/f(t).
+\]
+Here \(f\) is positive in the interval and vanishes at both ends. Put \(H=\beta^2-z^2-z'\).
+The diagonal entries of \eqref{eq:quadratic} are \((2\beta-1)(\beta\mp z)-H\) and the off-diagonal entry is \(cH\), by differentiating in \(\log a,\log b\). Thus its largest eigenvalue is
+\[
+ (2\beta-1)\beta-H+\sqrt{(2\beta-1)^2 z^2+c^2H^2}.
+\]
+As a function of \(H\) this is strictly decreasing and its zero is
+\[
+ H_*=\frac{2\beta-1}{1-c^2}
+ \left(\beta+\sqrt{c^2\beta^2+(1-c^2)z^2}\right).
+\]
+Consequently it is positive precisely when \(z'>-\Psi(z)\), where
+\begin{equation}\label{eq:psi}
+ \Psi(z)=H_*-\beta^2+z^2
+ =\frac{(U+\beta)(U+\beta-1)}{1-c^2},\qquad
+ U=\sqrt{c^2\beta^2+(1-c^2)z^2}.
+\end{equation}
+For \(p<6\) in the proposition, \(\beta>3/5\), so \(\Psi>0\) and \(\Psi(z)\sim z^2\) at infinity.
+If \(L>I_\beta:=\int_{\R} dz/\Psi(z)\), let \(a_0=I_\beta/L<1\) and define \(z(t)\) implicitly by
+\[
+ \int_{z(t)}^\infty\frac{du}{\Psi(u)}=a_0t,\qquad
+ f(t)=\exp\left(\int_{L/2}^t z(s)\dd s\right).
+\]
+Then \(z'=-a_0\Psi(z)>-\Psi(z)\). Since \(z(t)\sim1/(a_0t)\) at zero and \(z(t)\sim-1/(a_0(L-t))\) at the other end, \(f\) vanishes at both ends as required. The everywhere positive largest eigenvalue contradicts \eqref{eq:quadratic}. Thus admissibility forces \(L\le I_\beta\).
+
+Writing \(b_1=\sqrt{1-c^2}\), substitute \(z=(c\beta/b_1)\sinh s\) in \(I_\beta\). Then \(U=c\beta\cosh s\), and partial fractions give
+\begin{align*}
+ I_\beta
+ &=2b_1\int_0^\infty\left(\frac{1}{1+c\cosh s}
+          +\frac{r_p}{\cosh s-r_p}\right)\dd s
+ = L(p),\qquad r_p=\frac{1-\beta}{c\beta}.
+\end{align*}
+For the last equality, substituting \(u=\tanh(s/2)\) gives the two integrals
+\(\operatorname{arcosh}(1/c)/b_1\) and \(r_p\arccos(-r_p)/\sqrt{1-r_p^2}\).
+Since \(L(p)\) is continuous, \(\log\kappa>L(p)\) also excludes an exponent strictly larger than \(p\). This proves the threshold assertion of Proposition~\ref{prop:scalar}.
+
+For the stated integer example one needs just
+\[
+ e^{L(4)}=\frac{7+3\sqrt5}{2}
+   \exp\big(2\sqrt{5/7}\,\arccos(-3/4)\big)<409.
+\]
+Here are rational bounds to check the strict inequality. Put \(x=2.4189,\ B=1.69031x\). Then
+\[
+ \sum_{j=0}^{8}\frac{(-1)^j x^{2j}}{(2j)!}< -0.750027,\qquad
+ \frac{7+3(2.23607)}{2}
+ \left(\sum_{j=0}^{25}\frac{B^j}{j!}
+       +\frac{B^{26}}{26!(1-B/27)}\right)<408.9278 .
+\]
+The first sum bounds \(\cos x\) from above by alternation, so \(\arccos(-3/4)<x\). The second uses a geometric bound for the exponential tail and the upper bounds \(2.23607>\sqrt5\), \(1.69031>2\sqrt{5/7}\). This completes the proof.
+
+\section{A finite upper bound independent of the ellipticity ratio}\label{sec:universal}
+
+We prove that the increasing limit in Theorem~\ref{thm:counter} is finite. The following local estimate uses only positivity and the differential constraint. As before \(Y=\partial_s+w\cdot\nabla_y\), \(N=4d+2\), and balls refer to \(d_*\) from Section~\ref{sec:cover}. Write \(aB\) for a ball with radius multiplied by \(a\) about the same center.
+
+\begin{theorem}\label{thm:gain}
+There are \(q>1\) and \(C<\infty\) depending only on \(d\) such that for any smooth scalar and symmetric matrix fields \(\rho\ge0,\ S\ge0\) near \(\overline{20B}\) satisfying
+\[
+ Y\rho=\sum_{i,j=1}^d\partial_{w_iw_j} S_{ij},
+ \qquad H=\rho+\tr S,\qquad J=(\rho\det S)^{1/(d+1)},
+\]
+one has
+\begin{equation}\label{eq:gain}
+ |B|^{q-1}\int_B J^q\le C\left(\int_{20B} H\right)^q .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+For some \(P_d<\infty\) depending only on the dimension, \(\pc(d,\kappa)\le P_d\) for all finite \(\kappa\).
+\end{corollary}
+\begin{proof}[Deduction of the corollary]
+For a simple rule extended to time two, let \(\rho\) denote its occupation measure and \(S\) the same measure weighted by its chosen matrix. On \(0<s<2\) these satisfy the displayed equation in distributions by \eqref{eq:generator}, with \(\rho I\le S\le\kappa\rho I\) and total \(H\)-mass at most \(2(1+d\kappa)\).
+Smooth by averaging left translates with a nonnegative smooth approximate identity as in Appendix~\ref{sec:periodic}. This preserves the equation on smaller slabs, the matrix bounds and the total mass bound (extend by zero first). In particular \(J\ge\rho\) for the smooth pair.
+
+Use balls of a common small fixed radius covering \(1/2\le s\le1\) and all phases, with bounded overlap of their twentyfold enlargements, all lying in \(1/4<s<3/2\). A maximal separated set and the volume formula give such a cover. Sum \eqref{eq:gain}, using \(\sum a_i^q\le(\sum a_i)^q\) for \(a_i\ge0\), and let the smoothing parameter go to zero. The resulting \(L^q\) density bound on the slab follows by testing against smooth functions and duality. We can reduce \(q\) so that \(q<1+1/(2d)\), by interpolating with the finite occupation mass. Scaling \eqref{eq:scaling} then bounds the integral of the \(q\)-th power on each \(h/2<s<h\) by
+\(C(d,\kappa)h^{q-(q-1)N/2}\). This is summable for \(h=2^{-j}, j\ge0\). Thus \(G(b)\le C(d,\kappa)b^{1-1/q}\), proving the corollary with \(P_d=q/(q-1)\).
+\end{proof}
+
+We give the details of \eqref{eq:gain}. The two main ingredients are a constant-coefficient estimate on a small ball and the freedom to apply a linear change to both phase coordinates. When the average of the pair is well inside the positive cone we use the first ingredient. Near the boundary of the cone we use the second to decrease the mass on the right of \eqref{eq:gain}.
+
+\subsection*{Coverings and variation of local averages}
+
+Let \(Mf\) be the supremum over radii of ball averages of \(|f|\) about a point. For integrable \(f\) it satisfies \(|\{Mf>t\}|\le 5^N\|f\|_1/t\) by Section~\ref{sec:cover} (exhaust by bounded sets of centers). This also proves differentiation a.e.\ by approximation by continuous functions in \(L^1\). The \(L^2\) estimate follows by applying the volume bound to \(|f|\one_{\{|f|>t/2\}}\) at height \(t/2\) and integrating against \(2t\,dt\).
+
+Let \(D\ge0\) be compactly supported with integral one. For \(\Omega_t=\{MD>t\}\) write \(d_t(z)=\dist_*(z,\Omega_t^c)\), and fix \(W=10^4\). Use disjoint balls
+\[
+ B_i=\B_{r_i}(z_i),\quad r_i=d_t(z_i)/W,\qquad
+ \Omega_t\subset\bigcup_i5B_i.
+\]
+They exist as in Section~\ref{sec:cover}. Within a level, \(100B_i\) have bounded overlap, and
+\begin{equation}\label{eq:whmass}
+ \int_{100B_i}D\le C t |B_i|,
+\end{equation}
+by a nearest exterior point. Here and throughout the proof \(C\) denotes possibly different constants depending only on \(d\), unless other dependence is specified. Use a partition of unity \(\chi_i\) on \(\Omega_t\), supported in \(\overline{100B_i}\), at least \(c>0\) on \(50B_i\), with Lipschitz constant \(C/r_i\). Indeed normalize functions equal to one on \(50B_i\), decreasing linearly in distance to zero at radius \(100r_i\), by their sum. On nearby supports radii are comparable by the distance formula for \(r_i\). This gives the Lipschitz bound by bounded overlap, with the functions extended by zero outside the open set.
+
+For \(t'/t\) larger than a dimensional constant,
+\begin{equation}\label{eq:shrink}
+ d_{t'}(z)\le C(t/t')^{1/N}d_t(z)\qquad(z\in\Omega_{t'}).
+\end{equation}
+In fact, put \(r=d_t(z)\). For centers in \(\B_{r/2}(z)\), all averages at radii at least \(r\) are at most \(Ct\), by comparison with a ball centered in \(\Omega_t^c\). Thus membership in \(\Omega_{t'}\) there is witnessed by the restriction of \(D\) to \(\B_{2r}(z)\), of mass at most \(Ct r^N\). The maximal estimate bounds the volume of the intersection by \(C(t/t')r^N\), which gives \eqref{eq:shrink} by considering the ball of radius \(\min(r/2,d_{t'}(z))\).
+
+Let \(u\) be a vector field of length at most one, \(m_i=\int\chi_i D\), and take \(u_i\) to be the average of \(u\) against \(\chi_iD\), choosing zero when \(m_i=0\). Put
+\[
+ U_t=\sum_i\chi_i u_i,\qquad W_t=\sum_i\chi_i |u_i|^2
+ \quad\text{in }\Omega_t,\qquad
+ (U_t,W_t)=(u,|u|^2)\quad\text{outside}.
+\]
+Then \(I_t=\int W_t D=\int U_t\cdot u D\) lies in \([0,1]\). We claim
+\begin{equation}\label{eq:variance}
+ \sum_i\int\chi_i|U_{t'}-u_i|^2D\le
+ I_{t'}-I_t+C(t/t')^{1/N}.
+\end{equation}
+Indeed the left side is bounded by
+\[
+ \int(W_{t'}+W_t-2U_t\cdot U_{t'})D
+ = I_{t'}-I_t+2\int U_t\cdot(u-U_{t'})D.
+\]
+For each ball \(B'_k\) and weight \(\chi'_k\) at \(t'\),
+\(\int\chi'_k(u-u'_k)D=0\). On \(100B'_k\) the oscillation of \(U_t\) is at most \(C(t/t')^{1/N}\), by \eqref{eq:shrink}, the Lipschitz bounds, and overlap. Indeed the coarse radii there are comparable to \(d_t(z'_k)/W\), while the fine radius is at most \(C(t/t')^{1/N}\) times this. Subtract \(U_t(z'_k)\) on each term of the last integral to prove \eqref{eq:variance}.
+
+\subsection*{A constant-coefficient estimate}
+
+Fix \(0<\delta<1\), \(\delta I\le A\le\delta^{-1}I\), and write
+\(\mathscr L_A=Y-A:D_w^2\). Let \(G_A(z)\) be zero for \(s\le0\) and the Gaussian density from \eqref{eq:gaussian} with matrix \(A\) and elapsed time \(s\), started at zero, for \(s>0\). The causal inverse \(\mathscr L_A^{-1}\) on smooth compactly supported data has kernel \(G_A(z'^{-1}\circ z)\). This follows by integrating the forward Gaussian evolution in the source time, or by the Fourier formula below. In particular \(\mathscr L_A^{-1}\mathscr L_A f=f\) for smooth compactly supported \(f\). Define
+\[
+ T_A R=\mathscr L_A^{-1}\sum_{i,j}\partial_{w_iw_j} R_{ij},
+ \qquad \mathscr U_A R=(1+\tr A)T_A R+\tr R.
+\]
+Choose a nonnegative smooth function \(\psi\), supported in \(\B_2(0)\), at least one on \(\B_1(0)\). Put
+\[
+ S_r f(z)=r^{-N}\int\psi(\delta_{1/r}(z^{-1}\circ\zeta))f(\zeta)\dd\zeta,
+ \qquad \mathscr U_A^* R=\sup_{r>0}|S_r\mathscr U_A R|.
+\]
+
+For compactly supported \(R\in L^1\cap L^2\) we need
+\begin{align}
+ |\{\mathscr U_A^*R>\tau\}|&\le C_\delta \|R\|_1/\tau,\label{eq:weak}\\
+ \int_{(P B)^c}\mathscr U_A^*R&\le C_\delta P^{-1}\|R\|_1
+ \quad\text{if }\ \supp R\subset\overline{100B},\quad \int R=0,\quad P\ge1000 .
+ \label{eq:tail}
+\end{align}
+We justify these estimates here. First \(T_A\) is bounded on \(L^2\). In the Fourier variables \((\xi,\eta)\) of \((y,w)\), the operator \(\mathscr L_A\) becomes \(\partial_s-\xi\cdot\nabla_\eta+\eta^\top A\eta\). Along its characteristics the transform of \(T_A R\) is
+\[
+ -\int_0^\infty e^{-\int_0^a (\eta+b\xi)^\top A(\eta+b\xi)\dd b}
+ (\eta+a\xi)^\top\widehat R(s-a,\xi,\eta+a\xi)(\eta+a\xi)\dd a .
+\]
+The exponential times \(|\eta+a\xi|^2\) integrates in \(a\) to at most \(1/\delta\), by differentiating the exponential. With the input variables \(s'=s-a,\eta'=\eta+a\xi\) fixed, the same weight integrates to at most \(4/\delta\), since
+\(\int_0^a|\eta'-b\xi|^2\,db\ge a|\eta'|^2/4\).
+Cauchy--Schwarz in the weight, the change of variables and Plancherel prove the bound. Thus \(\mathscr U_A^*\) is bounded on \(L^2\), since \(|S_r f|\le CMf\).
+
+The kernel \(K_r(z,z')\) of \(S_r\mathscr U_A\) satisfies, for \(l=d_*(z,z')\),
+\begin{align*}
+ |K_r(z,z')|&\le C_\delta(r+l)^{-N},\\
+ |K_r(z,z')-K_r(z,z'')|&\le C_\delta d_*(z',z'')(r+l)^{-N-1}
+ \qquad(d_*(z',z'')\le l/2).
+\end{align*}
+For detail, the unsmoothed kernel off the diagonal is \(1+\tr A\) times the two source velocity derivatives of \(G_A(z'^{-1}\circ z)\). It is smooth there, including at zero time difference by Gaussian decay, and homogeneous of degree \(-N\) since \(G_A\) has degree \(2-N\). The derivatives are taken in distributions for the full kernel, with also the point mass for the trace term. Left translation and dilation reduce to \(z=0\) and \(r+l=1\). If \(r<1/10\), the convolution in the output stays away from the sources in the stated comparison, so smoothness off the diagonal gives the bounds. Otherwise the smoothed kernel and its first source derivatives are uniformly bounded on the relevant compact set. To see this, change the output integration variable to \(z'\circ a\) in the integral against \(G_A(a)\) before taking source derivatives, so only the smooth factor is differentiated. The local integral of \(G_A\) is uniformly bounded by the length of the time interval. In both cases ordinary coordinate increments on the normalized compact set are bounded by a constant times \(d_*\) for small distances. Larger increments use the size bound. This proves the asserted estimates.
+
+Subtract the kernel at the center of \(B\) using \(\int R=0\). Integration on concentric dyadic annuli gives \eqref{eq:tail}, uniformly under the supremum. For \eqref{eq:weak} apply the covering above to \(\{M|R|>\tau\}\), allowing for the total mass by normalization. Decompose \(R=g+\sum b_i\), with
+\[
+ b_i=\chi_i R-\one_{B_i}|B_i|^{-1}\int\chi_i R .
+\]
+Then \(\|g\|_\infty\le C\tau,\ \|g\|_1\le\|R\|_1\) by differentiation, disjointness and \eqref{eq:whmass}. Also \(\sum\|b_i\|_1\le2\|R\|_1\), and the series converges in \(L^2\) by the same bounds and dominated convergence. The \(L^2\) estimate handles \(g\). The union of \(1000 B_i\) has volume at most \(C\|R\|_1/\tau\). Outside it use \eqref{eq:tail} on each term and sum (pass from finite sums by the \(L^2\) bound). This proves \eqref{eq:weak}.
+
+Here is the localization we shall use. Suppose \(100B_i\) lies in the region of the differential equation, \(D=H\) there and \eqref{eq:whmass} holds. Set \(R_i=S-A\rho\). Choose a smooth cutoff \(0\le\lambda_i\le1\) equal to one on \(30B_i\), supported in \(40B_i\), by translating and scaling one fixed cutoff. For \(z\in10B_i\), \(r\le r_i\),
+\begin{equation}\label{eq:localized}
+ \left| S_r H(z)- S_r\mathscr U_A(\lambda_i R_i)(z)\right|\le C_\delta t .
+\end{equation}
+Indeed
+\[
+ \mathscr L_A(\lambda_i\rho)
+ =\sum_{a,b}\partial_{w_aw_b}(\lambda_i (R_i)_{ab})
+   +\rho Y\lambda_i+S:D_w^2\lambda_i
+   -2\sum_{a,b}\partial_{w_b}( S_{ab}\partial_{w_a}\lambda_i).
+\]
+Apply \(\mathscr L_A^{-1}\) and use \(H=(1+\tr A)\rho+\tr R_i\).
+The terms with derivatives of the cutoff have sources at distance comparable to \(r_i\) from \(12B_i\). There \(G_A\) and its first source velocity derivatives are bounded by \(C_\delta r_i^{2-N}\) and \(C_\delta r_i^{1-N}\). The derivatives \(Y\lambda_i,D_w^2\lambda_i,\nabla_w\lambda_i\) are bounded respectively by \(C r_i^{-2},C r_i^{-2},C r_i^{-1}\). Thus the error is at most \(C_\delta r_i^{-N}\int_{40B_i}H\), proving \eqref{eq:localized}. Only values in \(12B_i\) enter the average of \(H\).
+
+\subsection*{Normalization and changes of coordinates}
+
+For an invertible real \(d\times d\) matrix \(L\), put
+\[
+ g_L(s,y,w)=(s,Ly,Lw),\quad c_L=|\det L|^{2/(d+1)},\quad
+ H_L=c_L(\rho+\tr(L^{-1}S L^{-\top})).
+\]
+The map \(g_L\) is a group automorphism commuting with dilations. Pullback by \(g_L\) accompanied by
+\[
+ (\rho,S)\longmapsto(c_L\rho,c_L L^{-1}S L^{-\top})
+\]
+preserves the differential equation and leaves \(J\) unchanged except for composition. It replaces \(H\) by \(H_L\circ g_L\). Left translations and kinetic dilations act by simple composition on both fields. These assertions follow by the chain rule. The transformations compose, with the \(L\)'s multiplied in the order of the coordinate maps.
+
+It suffices first to prove \eqref{eq:gain} for strictly positive smooth pairs on a neighborhood of the closure of a bounded open set \(O\) on which the equation holds. For a fixed such pair define
+\begin{equation}\label{eq:Mratio}
+ \mathfrak M=\sup_{z,R,L}
+ \frac{|E|^{q-1}\int_E J^q}{(\int_{20E} H_L)^q},
+ \qquad E=z\circ g_L\B_R(0),\quad 20E=z\circ g_L\B_{20R}(0)\subset O .
+\end{equation}
+Here \(R>0\), and \(q>1\) will be fixed near one. This number is finite before any estimates, since \(J\) is bounded above and away from zero and \(H_L\ge(d+1)J\) by the arithmetic-geometric mean inequality. For each competitor change coordinates to put \(E=\B_1(0)=B_0\) with \(L=I\), and multiply both fields by a common positive constant so that \(\int_{20B_0} H=1\).
+The ratio becomes \(|B_0|^{q-1}\int_{B_0}J^q\). All new ratios on subregions are still bounded by the original \(\mathfrak M\), by composition and cancellation of the constant Jacobian and common multiplier. We continue with these normalized fields.
+
+For any \(\eta>0\) there are \(\delta\in(0,1)\) and a finite list \(\mathcal L\) of matrices depending only on \(d,\eta\) with the following property. If \(a\ge0,\ M_0\ge0,\ a+\tr M_0=1\), then either
+\begin{equation}\label{eq:interior}
+ a\ge\delta,\qquad M_0\ge\delta I ,
+\end{equation}
+or some \(L\in\mathcal L\) satisfies
+\begin{equation}\label{eq:reduce}
+ c_L(a+\tr(L^{-1}M_0 L^{-\top}))<\eta .
+\end{equation}
+Indeed at \(a=0\) use \(L=bI\) with \(b\) large. At a singular \(M_0\) shrink \(L\) on its kernel, leaving the orthogonal complement fixed. In either case the expression tends to zero. Compactness of the boundary and continuity give the list, and the compact portion left over satisfies \eqref{eq:interior}.
+
+\subsection*{Two estimates for the high levels}
+
+Set \(D=H\one_{20B_0}\), \(u=(\rho,S)/H\) there and zero elsewhere, using Frobenius norm for the matrix part. Positivity gives \(|u|\le1\). Fix a large factor \(A_0>1\). We use three levels
+\[
+ t\ge A_0,\qquad \tau=A_0t,\qquad t'=\Lambda t,\quad \Lambda>A_0 .
+\]
+All balls \(B_i\) below are from the covering at \(t\) with \(5B_i\cap B_0\ne\varnothing\). Their \(100B_i\) lie inside \(20B_0\), since \(|\Omega_t|\le C/t\), taking \(A_0\) sufficiently large. Write their averages \(u_i=(a_i,M_i)\). They obey \(a_i+\tr M_i=1\). Call the indices satisfying \eqref{eq:interior} interior indices, and the others boundary indices.
+
+\paragraph{Boundary indices.}
+For such an index choose \(L\) by \eqref{eq:reduce}. By the lower bound on \(\chi_i\),
+\[
+ \int_{50B_i} H_L\le C\eta m_i .
+\]
+Cover \(5B_i\) by sets \(E\) as in \eqref{eq:Mratio} of this orientation, with \(20E\subset50B_i\), \(|E|\ge c_\eta|B_i|\), and the \(20E\) overlapping at most \(C\) times, independently of \(\eta\). Indeed use the metric obtained by pulling \(d_*\) back by \(g_L^{-1}\), with radius \(b_L r_i\) small enough that twentyfold enlargements for centers in \(5B_i\) lie in \(50B_i\). This is possible by homogeneity and boundedness of \(g_L\) on the unit ball. A maximal separated set gives the overlap bound by ratios of volumes in this metric, independent of \(L\). There are only finitely many orientations, giving the volume lower bound. From \eqref{eq:Mratio} and \eqref{eq:whmass},
+\begin{equation}\label{eq:bad}
+ \int_{5B_i}J^q
+ \le\mathfrak M\sum_E
+ \left(\frac{\int_{20E} H_L}{|E|}\right)^{q-1}\int_{20E} H_L
+ \le C\eta\,\mathfrak M (C_\eta t)^{q-1}m_i .
+\end{equation}
+The outside constant \(C\) depends only on dimension.
+
+\paragraph{Interior indices.}
+Let \(V=\bigcup_{i\ \mathrm{interior}}10B_i\), and write
+\[
+ \mathcal E=\sum_i\int\chi_i|U_{t'}-u_i|^2D ,
+\]
+where the sum may use the whole covering at level \(t\). For \(A_0\) sufficiently large depending on \(d,\delta\), and \(\Lambda\) sufficiently large, we claim for every \(P\ge1000\)
+\begin{equation}\label{eq:goodvol}
+ \tau\,|\Omega_\tau\cap V|\le
+ C_\delta\left(\sqrt{\mathcal E}+P^{-1}\right)+C P^N A_0/\Lambda .
+\end{equation}
+
+To prove this, fix an interior index and set \(A=M_i/a_i\), so \(\delta I\le A\le\delta^{-1}I\). For \(z\in10B_i\cap\Omega_\tau\) a witnessing radius \(r\) must be less than \(r_i\). Indeed at any larger radius the average is at most \(Ct\) by the exterior point for \(B_i\). Thus \(S_r H(z)\ge |\B_1(0)|\tau\). Use \eqref{eq:localized}. For a vector \(v=(v_1,v_2)\) consisting of scalar and matrix parts put \(\ell_i(v)=v_2-A v_1\), so \(\ell_i(u_i)=0\). Split \(\lambda_i R_i\) as
+\begin{equation}\label{eq:split}
+ F_i+\sum_k\lambda_i e_{ik},\qquad
+ F_i=\lambda_i D\ell_i(U_{t'}),\qquad
+ e_{ik}=\chi'_k D\ell_i(u-u'_k).
+\end{equation}
+Use the balls and weights at level \(t'\), taking only \(k\) whose \(\overline{100B'_k}\) meet \(40B_i\). These supports lie in \(50B_i\) by \eqref{eq:shrink} for large \(\Lambda\). Each \(e_{ik}\) has zero integral. We have
+\begin{equation}\label{eq:sumerr}
+ \sum_{i\ \mathrm{interior}}\|F_i\|_1\le C_\delta\sqrt{\mathcal E},
+ \qquad
+ \sum_{i\ \mathrm{interior}}\sum_k\|e_{ik}\|_1\le C_\delta .
+\end{equation}
+The first uses \(\chi_i\ge c\) on \(40B_i\), Cauchy--Schwarz and \(\sum_i m_i\le1\). For the second use bounded overlap of \(50B_i\) and \(\sum_k\chi'_k\le1\).
+
+Inside \(S_r\mathscr U_A\) we may replace \(\lambda_i e_{ik}\) by \(e_{ik}\) at a total cost at most \(C_\delta t\) for this \(i\). The omitted terms are outside \(30B_i\), so the kernel size bound applies with distance at least \(20 r_i\), and \(\sum_k\|e_{ik}\|_1\le C_\delta\int_{50B_i}D\). This replacement retains cancellation. Taking \(A_0\) sufficiently large, the two errors of size \(C_\delta t\) are together at most \(|\B_1(0)|\tau/2\). We obtain
+\[
+ \mathscr U_A^* F_i(z)+\sum_k\mathscr U_A^* e_{ik}(z)
+ \ge |\B_1(0)|\tau/2 .
+\]
+All inputs for this \(i\) are supported in a compact region with bounded \(D\), and the sums converge in \(L^2\) by domination. The displayed bound therefore holds a.e., using the maximal \(L^2\) bound or the smoothed kernel for each radius. Exclude the union of \(P B'_k\) at level \(t'\), of volume at most \(C P^N/t'\) by disjointness and the maximal estimate. On what remains, use \eqref{eq:weak} on \(F_i\) and \eqref{eq:tail} on each \(e_{ik}\). Summing the volume bounds by \eqref{eq:sumerr} proves \eqref{eq:goodvol}.
+
+The covering at level \(\tau\) now gives
+\begin{equation}\label{eq:goodmass}
+ \int_{\Omega_\tau\cap\bigcup_{i\ \mathrm{interior}} 5B_i}J^q
+ \le C\mathfrak M(C\tau)^{q-1}\tau|\Omega_\tau\cap V| .
+\end{equation}
+Indeed take the distinct balls \(B''\) at level \(\tau\) whose \(5B''\) meet some such \(5B_i\). By \eqref{eq:shrink}, \(100B''\subset10B_i\) for \(A_0\) sufficiently large. Apply \eqref{eq:Mratio} with \(E=5B''\) and \(L=I\), using \eqref{eq:whmass} at level \(\tau\). The \(B''\) are disjoint inside \(\Omega_\tau\cap V\), giving the bound.
+
+\subsection*{Choice of levels and absorption}
+
+Fix \(\eta\) small and the resulting \(\delta,\mathcal L\), then take \(A_0\) as required above. We can make the right side of \eqref{eq:goodvol} smaller than any given \(\epsilon>0\) at some bounded level, with a bound independent of the pair. First take \(P\) large, then \(\Lambda\) large, and finally an integer \(m\) large. Among
+\[
+ t=A_0\Lambda^j,\quad 0\le j<m,
+\]
+there is at least one with \(\mathcal E\le 1/m+C\Lambda^{-1/N}\), by summing \eqref{eq:variance} and using \(0\le I_t\le1\). This proves the assertion.
+
+Off \(\Omega_\tau\) inside \(B_0\), \(J\le H\le\tau\) a.e., giving integral of \(J^q\) at most \(\tau^{q-1}\). Inside use \(\Omega_\tau\subset\Omega_t\) and sum \eqref{eq:bad} and \eqref{eq:goodmass}. We obtain
+\[
+ |B_0|^{q-1}\int_{B_0}J^q
+ \le |B_0|^{q-1}\left[\tau^{q-1}
+ + C\mathfrak M\left(\eta (C_\eta t)^{q-1}+\epsilon(C\tau)^{q-1}\right)\right].
+\]
+Here \(C\) outside the powers is dimensional. Choose \(\eta,\epsilon\) so small that \(4C(\eta+\epsilon)\le1/2\). With all the level choices now fixed, take \(q>1\) so close to one that each factor with exponent \(q-1\) is at most two, using \(t\le A_0\Lambda^{m-1}\). This choice depends only on dimension. Every ratio in \eqref{eq:Mratio} is thus at most \(4+\mathfrak M/2\). Since \(\mathfrak M\) is finite, it is at most eight.
+
+Applying this result with \(O\) containing \(\overline{20B}\) and \(L=I\) proves \eqref{eq:gain} for strictly positive pairs. Adding \((\epsilon,\epsilon I)\) and sending \(\epsilon\) to zero gives the full statement of Theorem~\ref{thm:gain}.
+
+
+\section{Strict growth and a ratio-free formula for the limiting value}\label{sec:limit}
+
+Here we characterize the dimension-dependent number
+\[
+ P(d)=\lim_{\kappa\to\infty}\pc(d,\kappa).
+\]
+Theorem~\ref{thm:counter} and Corollary~\ref{cor:uniform} give \(4d+1\le P(d)<\infty\). We first prove that once there is excess, it increases strictly with the ratio. We then give an extremal problem for \(P(d)\) with no ellipticity parameter.
+
+Use \(D_d=(-1,1)^{1+2d}\), with normalized integral \(\langle\cdot\rangle\). A variation is a real smooth scalar and symmetric matrix pair \((r,S)\) compactly supported in \(D_d\) such that
+\begin{equation}\label{eq:var}
+ Yr=\partial_{ww}:S,\qquad
+ \partial_{ww}:S=\sum_{i,j}\partial_{w_iw_j}S_{ij}.
+\end{equation}
+Both means vanish by integration over phase and testing against \(w_iw_j\). For \(M>0\) symmetric let \(M_{[i]}\) be its leading \(i\times i\) block, and define
+\[
+ b_i(M)=\frac{\det M_{[i]}}{\det M_{[i-1]}},\qquad
+ \det M_{[0]}=1.
+\]
+These are the squares of the diagonal entries in the lower triangular factorization \(M=LL^\top\) with positive diagonal.
+
+\begin{theorem}\label{thm:limit}
+If \(\kappa_2>\kappa_1\ge1\) and \(\pc(d,\kappa_1)>2d+1\), then
+\(\pc(d,\kappa_2)>\pc(d,\kappa_1)\).
+In particular \(\pc(d,\kappa)<P(d)\) for every finite \(\kappa\).
+
+Let \(Q(d)\) be the \emph{maximum} of \(\sum_{i=0}^d\theta_i\) over \(\theta_i\ge0\) for which all variations with \(1+r>0,\ I+S>0\) satisfy
+\begin{equation}\label{eq:monomial}
+ \left\langle(1+r)^{\theta_0}\prod_{i=1}^d b_i(I+S)^{\theta_i}\right\rangle\le1.
+\end{equation}
+Then \(Q(d)>1\), the maximum exists, and
+\begin{equation}\label{eq:true-limit}
+ \boxed{\qquad P(d)=\frac{Q(d)}{Q(d)-1}.\qquad}
+\end{equation}
+\end{theorem}
+
+\subsection*{A Jensen inequality on open cones}
+
+For an open cone \(\mathcal C\) of pairs \(Z=(a,M)\) with \(a>0,\ M>0\), say \(h\) satisfies the Jensen inequality on \(\mathcal C\) if
+\begin{equation}\label{eq:Jensen}
+ h(Z)\ge\langle h(Z+(r,S))\rangle
+\end{equation}
+whenever \(Z\in\mathcal C\) and the varied pair stays in \(\mathcal C\). Equivalently the integral of \(h(Z+(r,S))-h(Z)\) over the whole space is nonpositive for any compactly supported variation there, by a kinetic dilation. This convention also shows invariance under
+\begin{equation}\label{eq:congruence}
+ (a,M)\longmapsto(ca,LML^\top),\qquad c>0,\quad L\ \text{invertible}.
+\end{equation}
+Transform the values of \((r,S)\) by this map and evaluate the result at \((s,\sqrt c\,L^{-1}y,\sqrt c\,L^{-1}w)\). The chain rule gives \eqref{eq:var} with a common factor \(c\), and the Jacobian is constant. Thus functions can be pulled back between the corresponding cones.
+
+\begin{lemma}\label{lem:Jensen}
+For \(1<\kappa<\infty,\ p>2d+1,\ q=p/(p-1)\), the estimate \(\ABP_p(d,\kappa)\) is equivalent to existence of a continuous homogeneous function \(h\) of degree \(q\) on
+\[
+ \mathcal C_\kappa=\{(a,M):a>0,\ aI<M<\kappa a I\}
+\]
+satisfying \eqref{eq:Jensen} and \(h(a,M)\ge a^q\).
+\end{lemma}
+
+\paragraph{Necessity.}
+Under \(\ABP_p\) take
+\[
+ h(a,M)=\sup\langle(a+r)^q\rangle,
+\]
+with variations staying in the cone. This is finite by \eqref{eq:perLp}, placing one fixed small dilate inside the fundamental box and extending periodically as in Appendix~\ref{sec:scalar}. It is homogeneous, at least \(a^q\), and lower semicontinuous, since each tested variation stays admissible near its base point by compactness. The insertion argument for \eqref{eq:paste} gives
+\(
+ h(Z)\ge\langle F(Z+(r,S))\rangle
+\)
+for all continuous \(F\le h\). In dimension \(d\) the same tiling uses products of intervals in the coordinates of \(w\) and in those of \(y-(s-s_0)w_0\). All matrix inequalities are strict on the compact range, as required by that argument. Apply this fact to \(F_j(Z)=\inf_{Z'\in\mathcal C_\kappa}(h(Z')+j|Z-Z'|)\), which increase to \(h\) by lower semicontinuity. This proves \eqref{eq:Jensen}.
+
+We record a continuity observation that applies also on the full positive cone. Any finite nonnegative lower semicontinuous function satisfying \eqref{eq:Jensen} on our convex cones is separately concave in \(a\) and \(M\). To verify this, put \(\partial_e=e\cdot\nabla_w,\ X_e=e\cdot\nabla_y\) for a fixed unit vector \(e\). Exact variations are given by
+\begin{align*}
+ (r,S)&=(\partial_e^3\phi,\ (Y\partial_e\phi-2X_e\phi)ee^\top),\\
+ (r,S)&=(X_e^2\phi+X_e\partial_e Y\phi+\tfrac12\partial_e^2Y^2\phi,\
+                 \tfrac12(Y^3\phi)ee^\top),
+\end{align*}
+using \([Y,\partial_e]=-X_e\). Let \(\chi\) be a smooth cutoff in \(D_d\) between zero and one. In the first formula take \(\phi=n^{-3}\chi\psi(n e\cdot w)\) with \(e\) the first coordinate vector, and in the second take \(\phi=2n^{-3}\chi\psi(ns)\), where \(\psi\) is smooth periodic. The leading terms are respectively
+\((\chi\psi'''(n e\cdot w),0)\) and \((0,\chi\psi'''(ns)ee^\top)\), with uniform \(O(1/n)\) errors. Linear combinations in the second formula allow any fixed symmetric matrix in place of \(ee^\top\).
+
+On a segment in either variable choose two increments with a given convex combination zero. Use for \(\psi'''\) a periodic smoothing of the corresponding two-valued, mean-zero scalar step function along that direction. It has a periodic third primitive and stays between its two values. The cutoff can equal one on an arbitrarily large fraction of \(D_d\). By the strict margins on the segment the variations stay in the cone for large \(n\). On the plateaus the varied values are uniformly close to the desired endpoints, and their volume fractions on an inner box tend to the periodic fractions. Lower semicontinuity, nonnegativity on the discarded portion, and then taking vanishing transition and boundary volumes prove separate concavity.
+
+Such a positive separately concave function is locally Lipschitz. More precisely, for functions normalized at one interior point, bounds above and below by positive constants and Lipschitz bounds hold uniformly on each compact subset. For detail, take a product of balls in the two variables whose concentric double is in the cone. Two values in the product on a line in just one variable are comparable by a factor at most three, by extending the segment in both directions within the double and using nonnegative concavity. Two such moves compare arbitrary points in the product, and slopes on the half product are bounded by the resulting upper bound divided by the margin. Finite chains of overlapping products connect a compact subset to the normalization point by convexity. This proof uses only a fixed larger compact subset of the cone. It also applies on compact subsets of an increasing union of cones, once the cones are sufficiently large. This completes necessity.
+
+\subsection*{Correcting a cutoff}
+
+To use \eqref{eq:Jensen} for space-time laws we need an exact correction. We supply the details because an approximate differential constraint would not suffice. Write
+\[
+ \mathcal D(r,S)=Yr-\partial_{ww}:S,\qquad \xi=y-sw .
+\]
+For smooth \(f\) compactly supported in time and rapidly decreasing in phase with all derivatives, suppose
+\begin{equation}\label{eq:moments}
+ \int f(s,y,w)\,\Phi(y-sw,w)\dd s\dd y\dd w=0
+\end{equation}
+for all affine \(\Phi\) and for \(\Phi(\xi,w)=\xi_i w_j-\xi_j w_i\).
+Then there is a smooth solution \(\mathcal D(r,S)=f\), compactly supported in time and rapidly decreasing in phase with all derivatives. The construction is linear and continuous in the Schwartz seminorms for a fixed bounded time support of \(f\), with output time support in a fixed bounded interval. If \(f\) is compactly supported in all variables the output is also compactly supported. The conditions are necessary for such a solution, since the indicated polynomials composed with \((y-sw,w)\) are killed by \(Y\) and \(D_w^2\).
+
+Indeed in \((s,\xi,w)\) the operators \(Y,\partial_{w_i}\) become \(\partial_s,\partial_{w_i}-s\partial_{\xi_i}\), respectively. Put \(F(\xi,w)=\int f(s,\xi+sw,w)\,ds\). By \eqref{eq:moments}, \(F\) is a sum of derivatives of rapidly decreasing functions, using only the operators
+\begin{equation}\label{eq:derivlist}
+ \partial_{w_iw_j},\qquad \partial_{\xi_i\xi_j},\qquad
+ \partial_{\xi_i w_j}+\partial_{\xi_j w_i}.
+\end{equation}
+To see this, subtract a linear combination of these derivatives applied to a fixed compact smooth function of integral one to cancel all second moments. The mixed moment matrix is symmetric by \eqref{eq:moments}, so the list suffices. The zeroth and first moments are already zero. The remainder is a sum of third derivatives, each containing a derivative of the first or second type in \eqref{eq:derivlist}.
+
+For the last assertion, more generally a Schwartz function whose moments of degree below \(k\) vanish is a sum of derivatives of order \(k\) of Schwartz functions. In the first coordinate \(x\), subtract a sum \(\sum_{j<k}\phi_j(x)m_j(x')\), where \(m_j\) are its partial moments in \(x\) and the compact smooth functions \(\phi_j\) have moments \(\int x^l\phi_j(x)dx=\one_{\{j=l\}}\) for \(0\le l<k\). They exist by triangular elimination using derivatives of a unit-integral bump, and \(\phi_j\) is a \(j\)-th derivative of a compact smooth function. The remainder integrates \(k\) times in \(x\) from \(-\infty\) to a Schwartz function, since its first \(k\) moments there vanish. On the positive half-line the same primitive can be written by integration from \(+\infty\). Each \(m_j\) has vanishing moments of degree below \(k-j\) in the remaining variables, so induction on the number of variables proves the assertion, with just the repeated primitive in one dimension. These integrations preserve compact support when present and are continuous in Schwartz seminorms by the two tail formulas.
+
+Choose a symmetric matrix field \(\widetilde S(s,\xi,w)\) with prescribed time moments of orders zero, one and two so that
+\[
+ \int\sum_{i,j}(\partial_{w_i}-s\partial_{\xi_i})
+       (\partial_{w_j}-s\partial_{\xi_j})\widetilde S_{ij}\dd s=-F .
+\]
+This is possible by \eqref{eq:derivlist} and three fixed compact smooth moment-dual functions in time, since expansion gives exactly the listed derivatives with signs \(+,-,+\) for moment orders \(0,1,2\). In these coordinates take \(\widetilde r\) to be the time primitive from \(-\infty\) of \(f(s,\xi+sw,w)\) plus the integrand on the left. The total integral in time vanishes, giving compact time support. Transforming back proves the correction assertion.
+
+In particular \eqref{eq:Jensen} in its whole-space form extends to smooth variations compact in time and rapidly decreasing in phase, provided the perturbed values stay in a compact subset of the open cone. Cut the variation off at increasing phase radii and correct its \(\mathcal D\)-error by the preceding construction. The error satisfies \eqref{eq:moments} by integration by parts and tends to zero in the Schwartz topology. Thus the corrected variations are compactly supported and converge in that topology. The constraint on values persists, and local Lipschitz continuity passes the integral of the difference to the limit.
+
+\subsection*{Sufficiency in Lemma~\ref{lem:Jensen}}
+
+Take any simple rule from zero on \([0,1]\), and perform the accelerations and Gaussian tilts in Appendix~\ref{sec:periodic}, this time averaging the initial phase \((x,v)\) against a smooth probability density \(\lambda\) of compact support in the unit phase ball, symmetric about zero. Denote the mixed occupation measure by \(\rho\), and the mixed matrix-weighted one by \(\Sigma\). For every nonnegative \(g\) supported in \(1/2\le s\le1\), we have
+\begin{equation}\label{eq:dominate}
+ \int g\dd\rho\ \ge c_d \E_{\PP}\int_{1/2}^1 g(s,X_s,V_s)\dd s .
+\end{equation}
+Indeed the shifted paths there coincide pointwise with the original one, and for each fixed original Brownian path the linear part \(-\sum_j\theta_j\cdot\Delta W_j\) of \(\log Z\) has mean zero in \((x,v)\) by symmetry. The original matrices are fixed in this averaging, and the quadratic part of \(\log Z\) is bounded below by \(-C_d\). Jensen's inequality gives \(\int Z\dd\lambda\ge e^{-C_d}\). This preserves the exponent exactly.
+
+Extend the paths to time three by unit diffusion after one, and extend \(\rho\) to \(-2<s<0\) by free transport of \(\lambda\), setting \(\Sigma=0\) there. Then \(\mathcal D(\rho,\Sigma)=0\) on the full open slab by \eqref{eq:generator} and matching endpoint laws. Fix a smooth \(0\le\chi\le1\) equal to one on \([-1/2,3/2]\), supported in \((-2,3)\) with derivative supported in \((-2,-1/2)\cup(3/2,3)\). Extend by zero after multiplication. Then
+\[
+ \mathcal D(\chi\rho,\chi\Sigma)=f=\chi'\rho .
+\]
+The function \(f\) is uniformly bounded in all Schwartz seminorms for fixed \(d,\kappa,\lambda,\chi\). This is immediate on negative times by smooth free transport. On the positive support of \(\chi'\) use the Gaussian evolution from time one for at least half a time unit. The law at time one has uniform Gaussian tails by the bounds for simple rules with bounded starts, so all derivatives, including in time, have uniform rapid decay there by \eqref{eq:gaussian}. The moments \eqref{eq:moments} vanish by testing against the specified polynomials, justified by the same tail bounds throughout the bounded slab. Let \((r_0,S_0)\) be the resulting correction, with uniformly bounded \(L^1\) and supremum norms.
+
+Smooth \((\chi\rho,\chi\Sigma)-(r_0,S_0)\) by averaging under small left translations as in Appendix~\ref{sec:moderate}. This preserves \(\mathcal D=0\) and gives a smooth variation compact in time and Schwartz in phase, by the Gaussian tails and the properties of the correction. Write it as
+\[
+ (R,B)+(E_1,E_2),
+\]
+where \((R,B)\) is the smoothed positive-time part of the cut off measures, satisfying \(R I\le B\le\kappa R I\). Both have uniformly bounded \(L^1\) norms. The other terms have uniformly bounded \(L^1\) and supremum norms, since negative-time free transport from \(\lambda\) has these bounds. Choose a fixed base \(Z=(a,(1+\kappa)aI/2)\) with \(a\) so large that \(Z+(E_1,E_2)\) has uniform strict margins in the cone and \(a+E_1>0\). Adding \((R,B)\) preserves the margins. For each fixed smoothing these values lie in a compact subset of the cone.
+
+By the lower bound on \(h\) and its local Lipschitz continuity,
+\[
+ h(Z+(R,B)+(E_1,E_2))-h(Z)
+ \ \ge\ R^q-C(R+|B|+|E_1|+|E_2|).
+\]
+Near the base, \(R\) is bounded by the size of the neighborhood plus the uniform bound on \(E_1\). Thus \(R^q\le C R\) there and local Lipschitz continuity gives the inequality. Outside this neighborhood the term \(h(Z)\) is absorbed by the linear cost since the first term on the left is at least \(R^q\). Integrating and applying the extended Jensen inequality gives \(\int R^q\le C\) uniformly. Pass to the original measure on \(1/2<s<1\) by duality and use \eqref{eq:dominate}. This gives the uniform \(L^q\) density estimate there for the original rule on all of phase space. Scaling to dyadic intervals and summing as in Corollary~\ref{cor:uniform} is permitted since \(p>2d+1\). This proves \(\ABP_p\) by Section~\ref{sec:suff} and completes Lemma~\ref{lem:Jensen}.
+
+\subsection*{Strict growth}
+
+Suppose \(1<\kappa_1<\kappa_2\) and both thresholds equal \(p>2d+1\). Take \(p_j\downarrow p,\ p_j>p\), and use Lemma~\ref{lem:Jensen} for \(\kappa_2,p_j\). Normalize the resulting \(h_j\) to equal one at a fixed point in \(\mathcal C_{\kappa_2}\). By the local bounds already proved, a subsequence converges locally uniformly to a strictly positive continuous function \(h\) homogeneous of degree \(q=p/(p-1)\) satisfying \eqref{eq:Jensen} there. Each test involves only a compact subset of the cone. Choose \(1<\gamma<\kappa_2/\kappa_1\). Then \(h(a,\gamma M)\) satisfies \eqref{eq:Jensen} on \(\mathcal C_{\kappa_1}\) by \eqref{eq:congruence}, and is bounded below there by \(c a^q\) for some \(c>0\), by compactness at \(a=1\). Dividing by \(c\) and using Lemma~\ref{lem:Jensen} would give \(\ABP_p(d,\kappa_1)\) at the critical exponent, contrary to Theorem~\ref{thm:main}. This proves strict growth, including the stated comparison with \(P(d)>2d+1\).
+
+\subsection*{A homogeneous function on the full cone}
+
+Put \(q=P(d)/(P(d)-1)\). By strict growth and Theorem~\ref{thm:main}, \(\ABP_{P(d)}\) holds at each finite ratio. For integers \(n>1\) apply Lemma~\ref{lem:Jensen} at \(\kappa=n^2\), replacing \(M\) by \(n M\) in the resulting function. This gives a positive degree-\(q\) function satisfying \eqref{eq:Jensen} on \(aI/n<M<na I\) by \eqref{eq:congruence}. Normalize it at \(Z_0=(1,I)\). Local compactness as above produces a normalized positive continuous degree-\(q\) function satisfying \eqref{eq:Jensen} on the full cone \(a>0,\ M>0\).
+
+We show that such a function can be chosen in the form
+\begin{equation}\label{eq:powerprod}
+ h(a,M)=a^{\theta_0}\prod_{i=1}^d b_i(M)^{\theta_i}.
+\end{equation}
+Consider all logarithms \(f=\log h\) of normalized functions just specified on the full cone. They form a nonempty compact convex set in the topology of local uniform convergence. Indeed the preceding local bounds give compactness by subsequence extraction, and taking weighted geometric means preserves \eqref{eq:Jensen} by Hölder. The group of maps \(g\) in \eqref{eq:congruence} with \(L\) lower triangular of positive diagonal acts by continuous affine transformations on this set through
+\[
+ f\longmapsto f(g Z)-f(g Z_0).
+\]
+Pullback reverses products and preserves commutation.
+
+Here is a direct justification that there is a common fixed point. A commuting family of continuous affine self-maps of a compact convex set of these functions has a common fixed point. For one map take a cluster point of arithmetic averages of the first \(n\) iterates of any point. The change in the average under the map tends to zero on compact sets by telescoping. For finitely many commuting maps repeat inside the preceding fixed sets, then use compactness for the full family. Our group is solvable. Its commutators have \(c=1\) and lower triangular matrix with unit diagonal. In this latter group, if entries below the diagonal vanish for \(0<i-j<k\), commutators of such matrices have vanishing entries for \(0<i-j<2k\), as seen by multiplying the strictly lower triangular parts. Thus the iterated commutator subgroups end at the identity. Proceed up this finite series from the identity. The fixed set of each normal subgroup is invariant under the whole group, and the next subgroup acts there by commuting maps since its commutators act trivially. This proves the common fixed point assertion.
+
+For a fixed point \(f\), the map \(g\mapsto f(gZ_0)\) is a continuous homomorphism to the additive real numbers. It vanishes on the unit lower triangular part, since such a matrix can be conjugated to approach the identity by positive diagonal matrices with entries \(t^i,\ t\downarrow0\). On the positive diagonal group it is a linear combination of the logarithms of \(c,L_{11},\ldots,L_{dd}\) by continuity and additivity. Factoring \(M=LL^\top\) now gives \eqref{eq:powerprod}. Homogeneity gives \(\sum\theta_i=q\), and all exponents are nonnegative, since separate concavity and positivity on the full cone imply monotonicity along each positive scalar or diagonal matrix increment. A negative secant slope on such a ray would eventually contradict positivity. This proves feasibility of \(q\) for \eqref{eq:monomial}.
+
+Conversely any product \eqref{eq:powerprod} passing \eqref{eq:monomial} satisfies \eqref{eq:Jensen} on the whole cone. Indeed all bases are images of \(Z_0\) under the triangular group, and the product changes by a fixed positive factor under each such map by multiplication of triangular diagonals. Use \eqref{eq:congruence}. If the sum of the exponents were greater than \(q\), we could lower it to \(q'=p/(p-1)\) for some \(2d+1<p<P(d)\) by taking a power between zero and one, which preserves Jensen. The resulting function is bounded below by a positive multiple of \(a^{q'}\) on each finite cone by compactness at \(a=1\). Lemma~\ref{lem:Jensen} would give \(\ABP_p\) for every finite ratio, contradicting the definition of \(P(d)\). Thus the maximum is exactly \(q\), proving Theorem~\ref{thm:limit}.
+
+
+\section{A strict improvement in dimension one}\label{sec:cubic}
+
+A cubic calculation sharpens the quadratic obstruction in Appendix~\ref{sec:scalar}. We prove
+\begin{equation}\label{eq:strictsix}
+ P(1)>6 .
+\end{equation}
+Suppose otherwise. By \eqref{eq:true-limit} and taking a power at most one if needed, some \(a^{\theta_0}b^{\theta_1}\) satisfies \eqref{eq:monomial} at \(\theta_0+\theta_1=6/5\). Both exponents are at most one by separate concavity, hence both are positive. By testing infinitesimal perturbations \eqref{eq:packet}, rescaled as in \eqref{eq:packet-change}, the matrix with diagonal \(\theta_i(\theta_i-1)\) and off-diagonal \(c\theta_0\theta_1\), \(c=2/3\), is negative semidefinite. Indeed both amplitudes can be varied, and the correlation tends to \(c\). Its determinant therefore gives
+\[
+ 1-(\theta_0+\theta_1)+(1-c^2)\theta_0\theta_1\ge0.
+\]
+With sum \(6/5\) this requires equality in the arithmetic-geometric mean inequality. Both exponents must be \(\beta=3/5\). We disprove the resulting test by a cubic variation.
+
+\subsection*{A second-moment sign for the optimal profiles}
+
+Use \(a=2/3\) in the notation of Appendix~\ref{sec:moderate}, \(g=h-h'\). Let \(R,S\) be inverse Fourier transforms in one variable of
+\(g(\eta^3/3),g'(\eta^3/3)\) without truncation. As in Appendix~\ref{sec:scalar},
+\[
+ S''=iv R,\qquad \|R\|_2=\|S\|_2,\qquad
+ \Re\int R\overline S=a\|R\|_2^2.
+\]
+All amplitude derivatives are bounded by integrability of the frequency profiles with polynomial weights, and \(R''(0)<0\) since \(g>0\). We need
+\begin{equation}\label{eq:second-sign}
+ \int v^2\big(7|R|^2-3|S|^2-6\Re(R\overline S)\big)\,dv<0 .
+\end{equation}
+
+Here are details of the sign calculation. Set \(W=|z|^a,\ u=h',\ f=u/z\),
+\(K=\int W f^2,\ J_j=\int W(h^{(j)})^2\).
+Near zero \(f=O(1)\), \(f'=O(|z|^{a-1})\). For the latter, differentiate the integral for \(h'/z\) and use
+\[
+ \int_0^\infty s^{a/2-2}e^{-z^2/(4s)}\,ds=C_a|z|^{a-2}.
+\]
+Thus \(u''=u+(1+a)f'\) is square integrable with weight \(W\). At infinity all terms decay exponentially. Integration by parts on the two half-lines gives
+\[
+ \int W uu'/z=(1-a)K/2,\qquad
+ J_1+J_2=(1+a)K-(1+2a)(1-a)K/2=23K/18,
+\]
+the second identity by multiplying \(u''=u+(1+a)(u'/z-u/z^2)\) by \(Wu\). Also \(f''+(1-a)f'/z=f\) by the equation for \(h\). Multiply by \(W z f'\) and integrate to get
+\(\int W(f')^2=(1+a)K/(3a-1)=5K/3\).
+All boundary terms at zero vanish by the bounds just given. Since
+\(\int Wuf'=-(1+a)K/2\), squaring the equation for \(u''\) gives
+\[
+ J_2+J_3=J_1+J_2+(1+a)^2(5/3-1)K=169K/54.
+\]
+By parity and integration by parts,
+\begin{gather*}
+ \int W(g')^2=J_1+J_2,\qquad \int W(g'')^2=J_2+J_3,\\
+ \int Wg'g''=-\tfrac a2\int W(g')^2/z=a(1-a)K/2=K/9.
+\end{gather*}
+Here \(g'\) is continuous at zero and \(g''\) locally integrable. Plancherel with \(\partial_\eta=\eta^2\partial_z\) changes the three second moments in \eqref{eq:second-sign} to the three displayed integrals times a common positive factor. Their linear combination is \(-10K/9<0\). The same Fourier estimates, also with an extra factor of \(\eta\), show \(vR,vS,vR',vS'\in L^2\).
+
+\subsection*{A three-frequency variation}
+
+For \(0<\delta<1/2\) set \(\xi_1=\delta^3,\ \xi_2=1,\ \xi_3=1+\delta^3\). Define
+\[
+ R_j(v)=R(\xi_j^{1/3}v),\qquad S_j(v)=S(\xi_j^{1/3}v),\qquad
+ (r,\sigma)=\sum_{j=1}^3\Re\big[e^{i\xi_j x}(R_j(v),S_j(v))\big].
+\]
+These functions satisfy \(Tr=\sigma_{vv}\). Denote averaging in \(x\) over long intervals and integration in \(v\) by brackets \([\,\cdot\,]\). Orthogonality gives \([r^2]=[\sigma^2]=M>0,\ [r\sigma]=aM\). We claim that for small fixed \(\delta>0\),
+\begin{equation}\label{eq:cubic}
+ [7(r^3+\sigma^3)-9(r^2\sigma+r\sigma^2)]>0 .
+\end{equation}
+The only cubic frequency cancellations are permutations of \(\xi_1+\xi_2-\xi_3=0\) and the opposite signs. Thus the left side is \(3/2\) times the real part of the integral of
+\[
+ 7(R_1R_2\overline R_3+S_1S_2\overline S_3)
+ -3\big(R_1R_2\overline S_3+S_1S_2\overline R_3
+ +(R_1S_2+S_1R_2)(\overline R_3+\overline S_3)\big).
+\]
+Replacing \(R_3,S_3\) by \(R,S\) costs \(O(\delta^3)\), since \(vR',vS'\in L^2\) control the change of scale in \(L^2\), the first amplitudes are uniformly bounded and the second are in \(L^2\). After this replacement the integrand is
+\begin{align*}
+ &R(\delta v)\big(7|R|^2-3|S|^2-6\Re(R\overline S)\big)\\
+ &\qquad+S(\delta v)\big(7|S|^2-3|R|^2-6\Re(R\overline S)\big).
+\end{align*}
+Both parentheses integrate to zero since \(7-3-6a=0\), and are even since the frequency profiles are real. Thus the constant and linear terms in the Taylor expansion integrate to zero. After division by \(\delta^2\), bounded second derivatives and integrable second moments allow dominated convergence. Since \(S''(0)=0\), the limit of the real integral divided by \(\delta^2\) is \(R''(0)/2\) times the integral in \eqref{eq:second-sign}, strictly positive. This proves \eqref{eq:cubic}.
+
+\paragraph{Compactification and the contradiction.}
+There are real smooth compactly supported variations \((r_n,\sigma_n)\) on space-time, uniformly bounded in supremum, and numbers \(d_n>0\) such that for every monomial \(H\) of degree \(k=2,3\) in two variables,
+\[
+ d_n^{-1}\int H(r_n,\sigma_n)\dd t\dd x\dd v
+ \longrightarrow \left(\int_{\R^2}\chi^k\right)[H(r,\sigma)]
+\]
+for one fixed nonzero nonnegative smooth compactly supported \(\chi\) on \(\R^2\). Indeed use the approximation and potential construction of Appendix~\ref{sec:scalar} for each mode. The approximations to \(g,g'\) converge also in \(L^1(|z|^{-a}dz)\) by cutoff and local uniform approximation, so the amplitudes converge uniformly as well as in \(L^2\). Each frequency change is a kinetic dilation applied to a time-independent mode. Equivalently the potentials in that appendix dilate with the mode, with common multipliers compensating for their differential orders six and three in the respective pairs. Cutting off the Schwartz potentials in velocity still allows convergence in the two amplitude norms. For each such fixed approximation, insert the cutoff \(\chi(t/L,x/L)\) in the potentials. Differentiating the cutoff costs \(O(L^{-1})\) in supremum and \(O(1)\) in \(L^2\), with constants allowed to depend on that approximation. After division of the integrals by \(L^2\), averaging eliminates all the nonzero spatial frequencies. Taking \(L=L_n\) sufficiently large at each step gives the claim with \(d_n=L_n^2\). The same bounds control the normalized absolute fourth moments by the second moments and the uniform supremum.
+
+Apply \eqref{eq:monomial} in its whole-space form to \(\epsilon(r_n,\sigma_n)\) at the base \((1,1)\), with \(\epsilon>0\) fixed sufficiently small to preserve positivity. In
+\[
+ d_n^{-1}\int\big[(1+\epsilon r_n)^\beta(1+\epsilon\sigma_n)^\beta-1\big]
+\]
+the linear term vanishes. The quadratic coefficient tends to
+\(M\int\chi^2\,[\beta(\beta-1)+a\beta^2]=0\).
+The cubic coefficient tends to the left side of \eqref{eq:cubic} times \(\beta(1-\beta)\int\chi^3/30>0\) as a multiplier, by expansion at \(\beta=3/5\). The remainder is uniformly \(O(\epsilon^4)\) by the fourth moment bound. Taking \(\epsilon\) small and then \(n\) large makes the integral strictly positive. This contradicts \eqref{eq:monomial} and proves \eqref{eq:strictsix}.
+
+
+\section{Constraints on the powers and comparison across dimensions}\label{sec:dimension}
+
+We close by proving that the limiting lower bound \(4d+1\) from Section~\ref{sec:counter} is strict and comparing the limits in consecutive dimensions.
+\begin{proposition}\label{prop:dim}
+For any powers feasible in \eqref{eq:monomial} with sum \(q=1+\gamma>1\),
+\begin{equation}\label{eq:necessary-powers}
+ \theta_0>(d+1)\gamma,\qquad
+ \theta_i\ge3\gamma\quad(1\le i\le d).
+\end{equation}
+For \(d\ge2\) the limiting exponents satisfy
+\[
+ P(d)\ge P(d-1)+3.
+\]
+\end{proposition}
+Summing \eqref{eq:necessary-powers} gives \(1+\gamma>(4d+1)\gamma\). For the maximum \(Q(d)=1+\gamma\), attained by Theorem~\ref{thm:limit}, this implies
+\[
+ P(d)=1+1/\gamma>4d+1.
+\]
+In particular some \emph{finite} \(\kappa\) already has \(\pc(d,\kappa)>4d+1\). Section~\ref{sec:counter} gives an explicit ratio for the violation of \(4d\).
+
+\subsection*{Testing on positive measures}
+
+Write \(H\) for the product \eqref{eq:powerprod} with feasible exponents. By Appendix~\ref{sec:limit} it satisfies the full Jensen inequality. It is nondecreasing under increasing the scalar and increasing the matrix in quadratic form order. Indeed
+\(b_i(M)=\min\{u^\top M_{[i]}u:u\in\R^i,\ u_i=1\}\)
+by the Schur complement. The following tests on positive measures are used only on the full positive cone, with no ratio constraint.
+
+On \(-2<s<3\) use a family of probability laws \(\rho_s\) on phase space, with \(\rho=\rho_s\,ds\), and a positive semidefinite matrix measure \(\Sigma\) such that
+\(\mathcal D(\rho,\Sigma)=0\).
+We use free transport from a fixed smooth compact probability density at time \(-1\) backwards to \(-2\), and unit Gaussian evolution after time one. Suppose that all phase moments of \(\rho_s\) are bounded uniformly on this slab, and that \(\tr\Sigma\) has uniformly bounded total mass and phase moments of all orders on the slab. For a fixed compact box \(K\subset[-1,1]\times\R^{2d}\), if a smooth positive component \((r,S)\) on an open subset of \(K\) is dominated there by \((\rho,\Sigma)\) as measures, then
+\begin{equation}\label{eq:component}
+ \int_{\text{open subset}}H(r,S)\le C_K
+\end{equation}
+uniformly under these moment bounds. The subset can be disconnected.
+
+Indeed use a time cutoff equal to one on a neighborhood of \([-1,1]\), with derivatives supported strictly inside the two exterior free or unit phases. Apply the correction in Appendix~\ref{sec:limit} to \(f=\chi'\rho\). All required polynomial moments vanish by testing the equation as before, and \(f\) has uniform Schwartz seminorms by free transport and by Gaussian evolution for a time bounded away from zero. The latter property uses only the uniform phase moments, by transferring polynomial weights to the initial law and the Gaussian. Smooth the corrected pair by small left translations. The result is a smooth variation compact in time and rapidly decreasing in phase for each smoothing parameter, with a positive part given by the smoothed cut off measures and a correction bounded in \(L^1\) and supremum norm uniformly. Use base \((a,aI)\) with \(a\) larger than twice the supremum bounds on the correction. If \(\ell\) denotes the sum of the pointwise norms of the two correction terms, the varied product is at least \((a-\ell)^q\), taking \(a\) sufficiently large. Thus the integral of its deficit below \(a^q\) is uniformly bounded. The extended Jensen inequality bounds the integral of its excess by the same constant, giving a uniform integral bound on \(K\). At each point of the open subset the liminf of the products is at least \(H(r,S)\) by monotonicity and local smoothing of the component. Fatou's lemma proves \eqref{eq:component}.
+
+We construct such pairs by free flights, Gaussian steps, and instantaneous changes of velocity with conditional mean increment zero at finitely many deterministic times. The continuous steps use their matrix-weighted laws in \(\Sigma\), with zero matrix on free flights. At a jump of increment \(D\) from phase \((y,w)\) at time \(s\), add to \(\Sigma\) the expectation of
+\[
+ \int_0^1(1-b)DD^\top \,\delta_{(s,y,w+bD)}\dd b .
+\]
+The symbol \(\delta\) here denotes point mass. Taylor's formula and conditional centering give exactly the mean change of every smooth test paired with its velocity Hessian against this measure. Together with \eqref{eq:generator} this proves the required distributional identity.
+
+First place an atom at phase zero at time zero. At time \(-1\) from phase \((x,v)\) choose velocity \(-x\) or \(2v+x\) equiprobably. Fly freely to time zero and there replace the velocity by zero or its double equiprobably. On the two favorable choices, of probability \(1/4\), the new phase is zero. The other paths can follow the unit rule on \([0,1]\). All this has fixed moment bounds.
+
+\paragraph{Diffusion on many time scales.}
+On the favorable branch use free flight up to time \(2^{-m}\). On each interval \((l,2l)\), \(l=2^{-j}\), \(1\le j\le m\), use the matrix \(B(s)=(ml)^{-1}I\). Write \(B(s)=b(s)I\) with \(b=0\) during free flight. We have \(\int_0^1 b=1\), so the Gaussian phase moments and the total matrix weight with all phase moments are bounded uniformly in \(m\).
+
+For \(l<s<2l\), conditionally on this initial branch,
+\[
+ \E |V_s|^2\le 2d,\qquad
+ \E |X_s-sV_s|^2=2d\int_0^s u^2 b(u)\dd u\le C_d l^2/m.
+\]
+The equality follows by adding the independent Gaussian increments from each step, since a velocity increment at time \(u\) enters the residual position with factor \(-u\). Equivalently it follows from \eqref{eq:gaussian} on each step. The bound sums \(4(l')^2/m\) over dyadic lengths \(l'\le l\).
+Thus for a fixed large \(C_d'\) the phase region
+\[
+ |w|<C_d',\qquad |y-sw|<C_d'l/\sqrt m
+\]
+contains at least half the conditional mass. Its volume is \(C(l/\sqrt m)^d\), and all these regions lie in a fixed box. On the open intervals the branch gives a smooth positive Gaussian component \(r\), including the branch probability \(1/4\), with \(S=(ml)^{-1}rI\). By Hölder, the integral of \(r^q\) over this phase region is at least \(c(l/\sqrt m)^{-d\gamma}\) for each such time.
+
+Put \(b_*=\sum_{i=1}^d\theta_i\). Applying \eqref{eq:component} to the union of these regions in space-time gives
+\[
+ C\ge c\,m^{-b_*+d\gamma/2}\sum_{j=1}^m (2^{-j})^{1-b_*-d\gamma}.
+\]
+If \(1-b_*-d\gamma<0\) the sum grows exponentially. At equality the right side grows as \(m^{3d\gamma/2}\). Both are impossible, so \(1-b_*-d\gamma=\theta_0-(d+1)\gamma>0\).
+
+\paragraph{Repeated returns in one coordinate.}
+On the favorable branch run the unit rule independently in all coordinates except \(i\). In the \(i\)-th coordinate, use \(m\) cycles of length \(2h=1/m\). Start each cycle at zero phase in this coordinate. Run a Gaussian step of rate \(h\) for time \(h\), obtaining \((x,v)\), then attempt to set the velocity to \(-x/h\) by a centered jump. On success, fly freely for time \(h\), reaching position zero, and attempt to set the velocity to zero by another centered jump. At the first unsuccessful jump continue by free flight in this coordinate to time one.
+
+For a desired increment \(D_0\), use that increment with probability \(1/(1+|D_0|)\), and otherwise use \(-\operatorname{sgn}D_0\). Each desired increment has absolute moments of order \(k\ge1\) bounded in expectation by \(C_k h^k\) per reached cycle, counting the second with its first-success indicator. This follows from \eqref{eq:gaussian}, since \(x\) and \(v\) have scales \(h^2,h\). The probability of any failure in a reached cycle is thus at most \(Ch\), and the probability of reaching each cycle on the favorable branch is at least \((1-Ch)^m\ge c>0\) for small \(h\). The moment bounds for \eqref{eq:component} are uniform. Indeed a jump contributes at most \(C_k h\) in expectation per reached cycle to the moments of order \(k\) of its matrix measure, by the two possible increments and the failure probability bounded by \(|D_0|\). The same bound holds for phase moments on the first failure and its free continuation, using \(|x|+|v|+|x|/h\) of Gaussian scale \(O(h)\) before the unit-size failed jump. Summing costs \(O(mh)\). Surviving cycles restart exactly, and all other coordinates have fixed Gaussian moment bounds.
+
+In cycles starting in \([1/2,1)\), take the last half of the Gaussian step, with \(|y_i|<h^2,\ |w_i|<h\) and all other phase coordinates in \((-1,1)\). These times have total length bounded below. The component reaching the cycle has \(r\ge c h^{-3}\) there by independence and \eqref{eq:gaussian}, and \(S\) equals \(r\) times the identity with the \(i\)-th diagonal entry changed to \(h\). Thus \eqref{eq:component} bounds \(c h^{\theta_i-3\gamma}\). This finishes \eqref{eq:necessary-powers}.
+
+\subsection*{Removing a phase coordinate}
+
+For \(d\ge2\) set \(b=\theta_d\), so \(0<b<1\) by \eqref{eq:necessary-powers} and the sum of the powers. Write \(H_0\) for the product with the first \(d\) powers \(\theta_0,\ldots,\theta_{d-1}\) in dimension \(d-1\). We show that \(H_0^{1/(1-b)}\) passes \eqref{eq:monomial} in that dimension.
+
+Take any smooth compactly supported variation \((r,S)\) in dimension \(d-1\) with \(1+r>0,\ I+S>0\), and set \(J(z)=H_0(1+r,I+S)\), where \(z\) denotes the variables of this lower dimension. For any positive \(\tau=1+T\) with \(T\) smooth compactly supported in the same variables, we claim
+\begin{equation}\label{eq:remove}
+ \int\big[J\tau^b-1-bT\big]\dd z\le0 .
+\end{equation}
+
+First assume all polynomial moments of \(T\) through total degree four vanish. Write \(y',w'\) for the last coordinate pair and multiply
+\[
+ (r,\operatorname{diag}(S,T))
+ \quad\text{by}\quad
+ \chi_L=\chi\big((y'-sw')/L,w'/L\big),
+\]
+where \(\chi\) is a smooth cutoff between zero and one supported in \((-1,1)^2\). The transport kills \(\chi_L\), so the only error in \(\mathcal D\) is \(-T\partial_{w'w'}\chi_L\). This is a sum of \(s^j T(z)\) for \(j=0,1,2\) times transported functions of size \(O_\chi(L^{-2})\), by differentiating the two arguments. Each \(s^j T\) satisfies \eqref{eq:moments} in dimension \(d-1\), since the skew polynomial there is \(y_iw_k-y_kw_i\). The correction of Appendix~\ref{sec:limit} in the lower dimension gives fixed compactly supported pairs for these three functions. Multiply by the corresponding transported factors, putting the matrix only in the first \(d-1\) rows and columns, and subtract to cancel the error. There are no new derivatives of those factors, since they depend only on time and the last coordinate pair and are transported. The correction is uniformly \(O_\chi(L^{-2})\), so the resulting finite variation stays in the positive cone about \((1,I)\) for sufficiently large \(L\).
+
+Apply the whole-space form of \eqref{eq:monomial} and divide by \(L^2\). After changing the transverse variables to the two arguments of \(\chi\), the contribution of the correction vanishes as \(L\to\infty\), by its uniform bound and fixed compact supports in the remaining variables. Now take cutoffs tending to one inside \((-1,1)^2\). Bounded convergence and the block diagonal product give \(\int (J\tau^b-1)\,dz\le0\), which yields \eqref{eq:remove} since \(\int T=0\).
+
+For arbitrary \(T\), subtract a smooth correction \(T_R\) on a distant annulus of radii \(R,2R\) with the same moments through degree four, with \(\|T_R\|_1=O(1)\), \(\|T_R\|_\infty=o(1)\). Indeed take a finite family of smooth functions supported in the unit annulus dual to the monomials through degree four. These exist by linear independence of the polynomial functionals on test functions there. Dilate each as a density, multiplying also by \(R^{-j}\) for its dual degree \(j\), and combine with the required moments. For large \(R\), \(1+T-T_R>0\), and on the added annulus \(J=1\). The contribution of that annulus to \eqref{eq:remove} for \(T-T_R\) is \(O(\int T_R^2)=o(1)\) by Taylor expansion. This proves \eqref{eq:remove} in general.
+
+Finally choose \(\tau=J^{1/(1-b)}\). The integrand becomes \((1-b)(J^{1/(1-b)}-1)\), proving the assertion. Apply it to powers attaining \(Q(d)=q\). Their reduced sum gives
+\[
+ Q(d-1)\ge\frac{q-b}{1-b}=1+\frac{\gamma}{1-b},
+ \qquad
+ P(d-1)\le 1+\frac{1-b}{\gamma}
+        =P(d)-\frac b\gamma\le P(d)-3 .
+\]
+This proves Proposition~\ref{prop:dim}. In particular \(P(d)\ge P(1)+3(d-1)>3d+3\) by Appendix~\ref{sec:cubic}.
+
+
+\begin{thebibliography}{9}
+\bibitem{LM}
+A. Loher, C. Mooney, C. Mouhot, L. Niebel, L. Silvestre and Y. Zhu,
+\emph{An Aleksandrov estimate for kinetic equations with rough coefficients},
+\href{https://arxiv.org/abs/2610.13921v1}{arXiv:2610.13921v1} (2026), Sections 7--8.
+\bibitem{LMM}
+A. Loher, C. Mooney and C. Mouhot,
+\emph{Döblin--Fourier cancellation and kinetic Aleksandrov estimates},
+\href{https://arxiv.org/abs/2610.03083v2}{arXiv:2610.03083v2} (2026), Section 1.5.3.
+\end{thebibliography}
+\end{document}

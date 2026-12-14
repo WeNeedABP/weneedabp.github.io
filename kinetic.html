@@ -12,7 +12,7 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An entropy approach to kinetic ABP and a lecture-note-style presentation of the kinetic Krylov–Safonov theorem.">
+  <meta name="description" content="Kinetic ABP, the Krylov–Safonov theorem, the kinetic Pucci conjecture, and Hölder regularity in the nonlocal case.">
   <meta name="theme-color" content="#FAF9F9">
   <title>Kinetic · We need ABP</title>
   <link rel="stylesheet" href="assets/style.css?v=11b79845">
@@ -36,6 +36,14 @@
     <main id="main-content">
       <div class="prose">
         <h1>Kinetic</h1>
+        <nav aria-label="Kinetic subtopics">
+          <ul class="resource-links">
+            <li><a href="#abp-without-abp">Kinetic ABP</a></li>
+            <li><a href="#krylov-safonov-theorem">Krylov–Safonov theorem</a></li>
+            <li><a href="#kinetic-pucci-conjecture">Kinetic Pucci conjecture</a></li>
+            <li><a href="#nonlocal-case">Nonlocal case</a></li>
+          </ul>
+        </nav>
         <section class="topic-section" id="abp-without-abp" aria-labelledby="abp-heading">
           <h2 id="abp-heading">An entropy approach to kinetic ABP</h2>
           <p>The entropy approach to the kinetic ABP estimate is the key novelty in Astra’s proof of the kinetic Krylov–Safonov theorem, supplying the missing piece of the puzzle. The proof works with the adjoint equation and obtains an entropy estimate through a carefully chosen auxiliary regularisation flow. Compared with the elliptic case, the regularisation flow must capture the underlying hypoelliptic effect.</p>
@@ -53,6 +61,50 @@
           <h2 id="krylov-safonov-heading">Krylov–Safonov theorem</h2>
           <p>We are preparing a complete proof of the kinetic Krylov–Safonov theorem in the style of lecture notes.</p>
           <div class="related resource-box" data-resource-type="source"><span class="related-label">Source material</span><a href="ai.html#kinetic-krylov-safonov">The kinetic Krylov–Safonov theorem</a></div>
+        </section>
+        <section class="topic-section" id="kinetic-pucci-conjecture" aria-labelledby="kinetic-pucci-heading">
+          <h2 id="kinetic-pucci-heading">Kinetic Pucci conjecture</h2>
+          <p>The kinetic analogue of Pucci’s problem asks for the sharp integrability range in the ABP maximum estimate for kinetic equations with measurable velocity diffusion matrices \(I\le A\le\kappa I\). For subsolutions with source \(f\) and nonpositive data on the kinetic boundary of the unit cylinder \(Q_1\), for which \(p\) does</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="Kinetic Pucci maximum estimate">
+            \[
+            \|u^+\|_{L^\infty(Q_1)}
+            \le C(d,\kappa,p)\,\|f^+\|_{L^p(Q_1)}
+            \]
+          </div>
+          <p>hold uniformly over the coefficient class? The manuscripts characterise the critical exponent through optimal occupation times, establish failure at the critical endpoint, and give counterexamples to the proposed universal \(4d\) threshold.</p>
+          <div class="related resource-box" data-resource-type="ai-assisted">
+            <span class="related-label">AI-assisted exposition</span>
+            <h3>Occupation times and the critical exponent in the kinetic ABP estimate</h3>
+            <ul class="resource-links" aria-label="Kinetic Pucci exposition resources">
+              <li><a href="assets/files/kinetic_pucci.pdf">PDF</a></li>
+              <li><a href="assets/files/kinetic_pucci.tex" download>LaTeX</a></li>
+            </ul>
+          </div>
+          <div class="related resource-box" data-resource-type="source"><span class="related-label">Source material</span><a href="ai.html#kinetic-pucci-conjecture">Kinetic Pucci conjecture: prompt and original manuscript</a></div>
+        </section>
+        <section class="topic-section" id="nonlocal-case" aria-labelledby="nonlocal-heading">
+          <h2 id="nonlocal-heading">Nonlocal case</h2>
+          <p>For nonlocal kinetic equations with measurable kernels comparable to \(|w|^{-d-2s}\), \(0&lt;s&lt;1\), and even in the velocity increment \(w\), when does a uniform interior Hölder estimate hold? We consider bounded classical solutions with bounded exterior velocity data and bounded source, and write \(R=\Lambda/\lambda\) for the ellipticity ratio.</p>
+          <p>The research reports a positive answer for each fixed dimension and finite \(R\) when \(s\) is sufficiently close to \(0\) or \(1\). One explicit sufficient condition, valid in every dimension, is</p>
+          <div class="math-display" tabindex="0" role="group" aria-label="A sufficient condition for nonlocal kinetic Hölder regularity">
+            \[
+            R\le\frac56+\frac{2}{3s}.
+            \]
+          </div>
+          <p>At larger ellipticity ratios the estimate can fail, for example at \(s=1/2\), even with zero source: there need not be any uniform interior modulus of continuity over the class. A characterisation of Hölder regularity in terms of a simple condition on \(s\) and the ellipticity ratio remains desirable.</p>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">Source material</span>
+            <a href="ai.html#nonlocal-kinetic-krylov-safonov">Nonlocal kinetic Krylov–Safonov research repository</a>
+          </div>
+          <div class="related resource-box" data-resource-type="source">
+            <span class="related-label">AI slop manuscripts</span>
+            <ul class="resource-links" aria-label="Nonlocal kinetic manuscript resources">
+              <li><a href="assets/files/nonlocal_kinetic_holder_slop.pdf">PDF</a></li>
+              <li><a href="assets/files/nonlocal_kinetic_holder_slop.tex" download>LaTeX</a></li>
+            </ul>
+            <p>These manuscripts were extracted by ChatGPT from the repository and were not iterated any further.</p>
+          </div>
+          <p>We will add an improved AI-assisted exposition soon.</p>
         </section>
       </div>
     </main>

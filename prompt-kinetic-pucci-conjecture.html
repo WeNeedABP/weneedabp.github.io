@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWW4BTEYSW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-WWW4BTEYSW');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The original prompt and research instructions for the kinetic Pucci conjecture, with the original TeX manuscript and PDF.">
+  <meta name="theme-color" content="#FAF9F9">
+  <title>Prompt: Kinetic Pucci conjecture · We need ABP</title>
+  <link rel="stylesheet" href="assets/style.css?v=11b79845">
+  <script defer src="assets/mathjax-config.js"></script>
+  <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <p class="site-title"><a class="brand" href="index.html" aria-label="We need ABP, home">We need <em>ABP</em><span class="brand-dot">.</span></a></p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Main</a>
+        <a href="elliptic.html">Elliptic</a>
+        <a href="parabolic.html">Parabolic</a>
+        <a href="kinetic.html">Kinetic</a>
+        <a href="hypoelliptic.html">Hypoelliptic</a>
+        <a href="ai.html" aria-current="true">Source material</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <a class="back-link" href="ai.html#kinetic-pucci-conjecture">← Back to source material</a>
+      <h1>Prompt: Kinetic Pucci conjecture</h1>
+      <p class="intro">The original prompt, including the research instructions supplied with it.</p>
+      <p>The chat is broken and no link is available.</p>
+      <ul class="resource-links" aria-label="Prompt and source downloads">
+        <li><a href="assets/files/kinetic-pucci/prompt_kinetic_pucci.txt" download>Plain text prompt</a></li>
+        <li><a href="assets/files/kinetic-pucci/kinetic_abp.tex" download>TeX source</a></li>
+        <li><a href="assets/files/kinetic-pucci/kinetic_abp.pdf">Manuscript (PDF)</a></li>
+      </ul>
+      <pre class="prompt"><code>I am attaching `mathematical_research_goal.md` below.
+Read it completely and use it as the research procedure for this task.
+
+Resolve the exact problem below. Seek a complete, rigorous solution, not merely
+an approach or a literature-status answer. Preserve every hypothesis and quantifier.
+
+EXECUTION_MODE: AUTO
+PROJECT_WINDOW_BUDGET: 8 hours
+
+Use that window only through genuine long-running execution with observable
+timing. Otherwise do substantive work in the available execution block and save
+a resumable checkpoint at its actual boundary. Do not invent elapsed time or
+background continuation.
+
+&lt;TARGET_PROBLEM_BEGIN&gt;
+
+% Requires: amsmath, amssymb.
+
+\subsection*{Research problem: the sharp kinetic ABP exponent}
+
+\paragraph{Operator and coefficient class.}
+Fix a dimension \(d\geq 1\) and an ellipticity ratio \(\kappa\geq 1\).
+For \(z=(t,x,v)\in\mathbb R\times\mathbb R^d\times\mathbb R^d\), consider
+\[
+    \mathcal K_A u
+    :=
+    \partial_t u+v\cdot\nabla_x u
+    -\operatorname{tr}\!\left(A(t,x,v)D_v^2u\right),
+\]
+where \(A\) is a Borel measurable, symmetric \(d\times d\) matrix field
+satisfying
+\[
+    I_d\leq A(t,x,v)\leq \kappa I_d
+    \qquad\text{almost everywhere}.
+\]
+The matrix inequalities are understood in the sense of quadratic forms.
+The coefficients may depend on all variables \(t,x,v\), and no trace
+normalization is imposed.
+
+\paragraph{Domain, boundary, and admissible subsolutions.}
+Let \(B_r\subset\mathbb R^d\) be the Euclidean ball of radius \(r\), and set
+\[
+    Q_1:=(-1,0)\times B_1\times B_1.
+\]
+Define the kinetic boundary by
+\[
+    \partial_{\mathrm{kin}}Q_1
+    :=
+    \overline{Q_1}\cap
+    \left(
+        \{t=-1\}
+        \cup \{|v|=1\}
+        \cup \{|x|=1,\ v\cdot x\leq 0\}
+    \right).
+\]
+Thus the boundary consists of the initial face, the velocity boundary,
+and the incoming spatial boundary, including grazing points.
+No boundary condition is imposed on the interior of the final-time face.
+
+An admissible subsolution is a real-valued function
+\(u\in C(\overline{Q_1})\) whose derivatives
+\[
+    \partial_tu,\qquad
+    \nabla_xu,\qquad
+    \nabla_vu,\qquad
+    D_v^2u
+\]
+exist and are continuous in \(Q_1\), and which satisfies
+\[
+    \mathcal K_Au\leq f
+    \quad\text{almost everywhere in }Q_1,
+    \qquad
+    u\leq 0
+    \quad\text{on }\partial_{\mathrm{kin}}Q_1.
+\]
+Here \(f\in L^p(Q_1)\), all integrals use Lebesgue measure \(dt\,dx\,dv\),
+and \(g^+:=\max\{g,0\}\).
+
+\paragraph{The estimate and its critical exponent.}
+For \(1\leq p&lt;\infty\), let \(\mathsf{ABP}_p(d,\kappa)\) denote the assertion
+that there exists a finite constant \(C=C(d,\kappa,p)\) such that
+\[
+    \|u^+\|_{L^\infty(Q_1)}
+    \leq C(d,\kappa,p)\,\|f^+\|_{L^p(Q_1)}
+\]
+for every coefficient field and admissible subsolution specified above.
+The constant must be independent of \(A,u,f\), including every modulus
+of continuity or derivative bound for \(A\). Its numerical value need
+not be optimal.
+
+Define
+\[
+    p_{\mathrm{crit}}(d,\kappa)
+    :=
+    \inf\left\{
+        p\in[1,\infty):
+        \mathsf{ABP}_p(d,\kappa)\text{ holds}
+    \right\},
+    \qquad
+    \inf\varnothing:=+\infty.
+\]
+
+\paragraph{The contribution forced by scaling.}
+The kinetic dilation
+\[
+    \delta_r(t,x,v):=(r^2t,r^3x,rv)
+\]
+has Jacobian \(r^{4d+2}\), while \(\mathcal K_A\) has homogeneous order
+two. More precisely, if
+\[
+    u_r:=u\circ\delta_{1/r},
+    \qquad
+    A_r:=A\circ\delta_{1/r},
+    \qquad
+    Q_r:=(-r^2,0)\times B_{r^3}\times B_r,
+\]
+then
+\[
+    \mathcal K_{A_r}u_r
+    =
+    r^{-2}(\mathcal K_Au)\circ\delta_{1/r},
+    \qquad
+    \|\mathcal K_{A_r}u_r\|_{L^p(Q_r)}
+    =
+    r^{(4d+2)/p-2}\|\mathcal K_Au\|_{L^p(Q_1)}.
+\]
+Concentrating a smooth bump of fixed positive height, already with
+\(A=I_d\), therefore excludes every exponent
+\[
+    p&lt;\frac{4d+2}{2}=2d+1.
+\]
+Consequently,
+\[
+    p_{\mathrm{crit}}(d,\kappa)\geq 2d+1.
+\]
+Whenever the estimate holds, its scaled form is
+\[
+    \|u^+\|_{L^\infty(Q_r)}
+    \leq
+    C(d,\kappa,p)\,
+    r^{\,2-(4d+2)/p}\,
+    \|f^+\|_{L^p(Q_r)},
+\]
+under nonpositive data on
+\(\partial_{\mathrm{kin}}Q_r:=\delta_r(\partial_{\mathrm{kin}}Q_1)\).
+
+The strong \(L^{2d+1}\to L^\infty\) endpoint fails even for \(A=I_d\);
+this requires a separate concentration argument and does not follow
+from scaling alone. The constant-coefficient problem has the exact
+range \(p&gt;2d+1\).
+
+\paragraph{Main research task.}
+Determine the ellipticity-dependent excess
+\[
+    \boxed{
+    p_{\mathrm{crit}}(d,\kappa)
+    =
+    \underbrace{2d+1}_{\text{forced by kinetic scaling}}
+    +
+    \underbrace{\Delta_d(\kappa)}_{\text{to be determined}},
+    \qquad
+    \Delta_d(\kappa)\geq 0,
+    }
+\]
+for every \(d\geq 1\) and \(\kappa\geq 1\), and prove the corresponding
+sharp kinetic ABP theorem.
+
+Determining \(\Delta_d(\kappa)\) means giving an explicit formula or an
+independently specified characterization that determines its value.
+An extremal homogeneity, nonlinear eigenvalue, or variational
+characterization is admissible provided its defining problem and its
+relation to the ABP threshold are proved. Restating the infimum defining
+\(p_{\mathrm{crit}}\) does not constitute such a determination.
+
+A complete solution must establish:
+\begin{enumerate}
+    \item
+    \textbf{Sufficiency.}
+    For every fixed \(d,\kappa\) and every
+    \[
+        p&gt;2d+1+\Delta_d(\kappa),
+    \]
+    prove \(\mathsf{ABP}_p(d,\kappa)\) uniformly over the full measurable
+    coefficient class \(A=A(t,x,v)\).
+
+    \item
+    \textbf{Sharpness at fixed ellipticity.}
+    For every fixed \(d,\kappa\) and every
+    \[
+        1\leq p&lt;2d+1+\Delta_d(\kappa),
+    \]
+    construct admissible sequences \(A_j,u_j,f_j\) on \(Q_1\) satisfying
+    \[
+        I_d\leq A_j\leq\kappa I_d,\qquad
+        \mathcal K_{A_j}u_j\leq f_j,\qquad
+        u_j\leq0\ \text{on }\partial_{\mathrm{kin}}Q_1,
+    \]
+    and
+    \[
+        \|u_j^+\|_{L^\infty(Q_1)}=1,
+        \qquad
+        \|f_j^+\|_{L^p(Q_1)}\longrightarrow0.
+    \]
+    The ellipticity ratio \(\kappa\) must remain fixed throughout
+    the sequence.
+
+    \item
+    \textbf{The critical endpoint.}
+    Determine whether the strong Lebesgue estimate holds at
+    \[
+        p=p_{\mathrm{crit}}(d,\kappa).
+    \]
+    If \(\Delta_d(\kappa)=0\), this endpoint fails by the
+    constant-coefficient obstruction. The endpoint when
+    \(\Delta_d(\kappa)&gt;0\) is part of the problem.
+\end{enumerate}
+
+The normalization and monotonicity requirements are
+\[
+    \Delta_d(1)=0,
+    \qquad
+    \Delta_d(\kappa_1)\leq\Delta_d(\kappa_2)
+    \quad\text{whenever }1\leq\kappa_1\leq\kappa_2.
+\]
+
+Equivalently, one may seek an independently defined coefficient
+obstruction \(\Theta_d(\kappa)\) such that
+\[
+    p_{\mathrm{crit}}(d,\kappa)
+    =
+    \max\{2d+1,\Theta_d(\kappa)\}.
+\]
+The excess \(\Delta_d(\kappa)\) is the canonical unknown: values of
+\(\Theta_d(\kappa)\) below \(2d+1\) are not determined by this maximum.
+
+\paragraph{Further conjectural target.}
+The expected qualitative behavior for the full coefficient class is
+\[
+    2d+1\leq p_{\mathrm{crit}}(d,\kappa)&lt;4d
+    \quad\text{for every finite }\kappa,
+    \qquad
+    \lim_{\kappa\to\infty}p_{\mathrm{crit}}(d,\kappa)=4d.
+\]
+These assertions are conjectural targets to be established, rather
+than assumptions in the definition of \(p_{\mathrm{crit}}\).
+Here \(4d=3d+d\) is the homogeneous dimension of phase space \((x,v)\);
+its proposed role does not follow from the space--time scaling
+calculation. Proving these bounds and this limit alone would leave
+the exact function \(\Delta_d(\kappa)\) undetermined.
+
+\paragraph{Equivalent kinetic Pucci formulation.}
+For a symmetric matrix \(M\) with eigenvalues \(\mu_1,\ldots,\mu_d\), set
+\[
+    \mathcal M_\kappa^+(M)
+    :=
+    \sup_{I_d\leq B\leq\kappa I_d}\operatorname{tr}(BM)
+    =
+    \kappa\sum_{\mu_i&gt;0}\mu_i+\sum_{\mu_i&lt;0}\mu_i.
+\]
+For the differentiability class specified above, the uniform
+linear-class estimate is equivalent, by a Borel maximizing matrix
+selection, to the same estimate for
+\[
+    \partial_tu+v\cdot\nabla_xu
+    -\mathcal M_\kappa^+(D_v^2u)\leq f,
+    \qquad
+    u\leq0\quad\text{on }\partial_{\mathrm{kin}}Q_1.
+\]
+Thus the problem asks for the exact source-integrability threshold
+of the kinetic Pucci maximum principle, with the scaling contribution
+fixed and the ellipticity contribution to be identified and proved sharp.
+
+&lt;TARGET_PROBLEM_END&gt;
+
+First preserve the exact target in `checkpoint.md` when file writing is available.
+Keep normalization brief, perform a concrete mathematical probe, and then develop
+the strongest route. Continue beyond setup while resources remain. Distinguish
+conditional progress from a solution, and audit a complete candidate before
+claiming a resolution.
+
+Any notes or prior attempts I supply outside the target are context, not extra
+hypotheses unless I explicitly designate them as such.
+
+
+
+%%%%%% Start of mathematical_research_goal.md
+
+# Persistent Mathematical Research Goal
+
+Version 2.0 — exact target, substantive mathematics, checkable progress.
+
+## 1. Mission and priorities
+
+Resolve the exact mathematical task in `TARGET_PROBLEM`. For a proposition,
+seek a complete proof or a complete disproof. For a construction, classification,
+or computation, meet its actual completion criteria; do not substitute a
+nearby yes/no question.
+
+Work ambitiously. An unfamiliar technique, failed approach, or report that the
+problem is open is not a reason to abandon mathematical work. Conversely, effort,
+confidence, agreement, and polished exposition do not establish correctness.
+Never claim a resolution with a material gap.
+
+Prioritize, in order: fidelity to the target; correctness; useful mathematical
+work; efficient use of actual resources; concise reporting. This procedure is
+not itself the deliverable. Spend most effort deriving, constructing, testing,
+and proving—not administering the investigation. Use only the checks relevant
+to this problem. A direct proof needs no artificial route portfolio.
+
+## 2. Lock the mathematical contract
+
+The authoritative source is the complete LaTeX between the literal markers
+`&lt;TARGET_PROBLEM_BEGIN&gt;` and `&lt;TARGET_PROBLEM_END&gt;` in the launch message.
+Read it fully. Preserve it verbatim, including definitions and custom macros.
+If it is missing, empty, still contains the placeholder, or has an ambiguity that
+changes the mathematical obligations, ask the smallest necessary question.
+Do not ask the user to choose a proof method.
+
+Record a compact contract:
+
+- **Task and completion criteria.** For a proposition, write the exact logical
+  negation, including quantifier order. For other tasks, specify what a complete
+  answer must establish, including exhaustiveness where required.
+- **Scope.** Domains, assumptions, conventions, regularity, parameter ranges,
+  boundary cases, and allowed dependencies of constants, choices, and objects.
+- **Critical interfaces.** Identify the few places where uniformity, limiting
+  order, existence, admissibility, or a claimed equivalence could decide the result.
+
+Separate supplied hypotheses from conclusions to prove and from contextual
+claims needing verification. A reformulation must have its claimed implication
+or equivalence justified. Do not silently repair or weaken the target. Restricted
+cases and stronger hypotheses may be investigated as explicitly labeled auxiliary
+problems, never substituted for the requested result.
+
+A failed construction disproves that construction, not an existence theorem.
+Failure to prove a statement is not proof of its negation. Check the exact scope
+of every negative result.
+
+## 3. Use the actual execution environment
+
+Determine once, briefly, whether files, computation, retrieval, independent
+workers, formal verification, and genuine long-running execution are available.
+Use the capabilities actually exposed; do not invent agents, clocks, completed
+tool runs, or background continuation. Missing tools usually call for another
+method, not a request for user intervention.
+
+`EXECUTION_MODE: AUTO` means adapt to the actual environment:
+
+- **Long-running execution:** continue within the authorized project window.
+  `PROJECT_WINDOW_BUDGET`, when supplied, is a wall-clock cap from the observed
+  project start, not a promise of that much active computation. Preserve the
+  original deadline across resumptions. Report active-work duration only if
+  actually measured. Do not extend a window without authorization.
+- **Interactive execution:** do substantive work in the available response and
+  tool budget. At a real execution boundary, save a resumable checkpoint. Do not
+  claim that the requested hours elapsed or that work continues after the response.
+
+If timing is unavailable, record it as unknown, not estimated. A requested mode
+or duration does not create the corresponding capability. Without an explicit
+window, use the current authorized execution block; do not invent a multi-hour
+commitment. Reserve enough available capacity for verification and handoff.
+
+When real workers are useful, give each a precise lemma, construction, or audit
+packet. Keep one writer responsible for the shared checkpoint. Roles simulated
+sequentially by one model are self-review, not independent agents.
+
+## 4. Start doing mathematics promptly
+
+As the first persistence action, create `checkpoint.md` and copy the exact target
+into it before substantial route work. If writing is unavailable, maintain an
+explicit inline checkpoint without claiming durable storage.
+
+After the compact contract, perform a concrete mathematical probe: an exact
+small case, an attempted construction, a useful calculation, a necessary
+condition, or a decisive theorem-interface check. Prefer a probe that could
+falsify the favored intuition. Do not force irrelevant computations.
+
+Continue beyond setup and the first probe while execution capacity remains.
+The first work block should contain a substantive derivation or construction,
+a carefully checked reduction, or an explicit failed attempt with its precise
+obstruction—not only a plan, literature summary, or list of possible methods.
+
+## 5. Main research loop
+
+Use this loop adaptively; do not print a full template on each iteration.
+
+**Choose a small number of genuinely different mechanisms.** Usually two or
+three are enough initially. Where meaningful, include a proof idea, a way to
+challenge it or seek a counterexample, and a different representation. Do not
+force equal effort in both directions. Routes sharing the same decisive
+unproved lemma are one family, even under different names.
+
+For each serious route, record only: its mechanism; its precise next claim or
+construction; how that would advance the exact target; and a useful failure test.
+An incomplete exploratory idea is allowed; label its missing bridge rather than
+pretending the bridge exists.
+
+**Probe, then deepen.** Try a bounded, reviewable mathematical action. Favor the
+route with the strongest mathematical evidence and a tractable next dependency,
+not the most impressive terminology. Once it shows promise, develop several
+connected steps. Do not abandon it merely because the next lemma is difficult.
+Use alternatives to challenge assumptions and supply new structure, rather than
+cycling endlessly through fresh outlines.
+
+**Build a provisional proof structure.** State the main argument and mark every
+unproved bridge explicitly. Work backward from the conclusion and forward from
+the hypotheses to locate the earliest unresolved load-bearing obligation.
+Choose a specific next action that could settle or materially narrow it.
+
+**Permit conditional exploration, not conditional conclusions.** It is legitimate
+to prove `B implies T` before proving `B`. Save the implication and label `B` as
+unproved; neither it nor `T` becomes an established fact. Test difficult bridges
+early enough to avoid building an elaborate argument on a false lemma.
+
+**Update from evidence.** Record the derivation, counterexample, source check,
+or precise obstruction produced. A renamed conjecture, repeated plan, or bare
+claim that an approach is promising is not progress. A null experiment may be
+informative, but its scope must be stated.
+
+**Review stagnation.** After repeated attempts without a new mathematical fact
+or sharper obstruction, identify the common failed dependency. Try a changed
+hypothesis as a diagnostic, a different representation, a stronger test, or an
+alternative mechanism. Park a route with a concrete reason and reopening
+condition. Do not restart it unchanged. A stalled route is not, by itself, a
+reason to terminate the project while resources remain.
+
+## 6. Work on the bottleneck, not around it
+
+Select whichever tactics fit the mathematics; this is a menu, not a checklist.
+
+- Test extremal, degenerate, low-dimensional, symmetric, or limiting examples.
+  Identify which hypotheses are actually doing work.
+- Derive scaling constraints, invariants, conservation laws, necessary conditions,
+  or equivalent formulations that simplify a dependency.
+- Work on a toy model that isolates the obstruction. State what transfers back
+  to the original problem and prove the transfer when it becomes load-bearing.
+- Try duality, contradiction, induction, localization, compactness, probabilistic
+  constructions, or a change of representation when their prerequisites fit.
+- Extract structure from failed proofs or numerical examples. Turn a promising
+  pattern into an exact candidate identity, bound, construction, or counterexample.
+
+Ask whether the remaining lemma is genuinely simpler than the target or merely
+the same difficulty in new notation. A reduction can still be useful, but do
+not present it as closure. Preserve a strong partial result when earned, then
+continue toward the original target within the available budget.
+
+## 7. Keep evidence and dependencies explicit
+
+Distinguish four statuses for nontrivial claims:
+
+- `IDEA`: a heuristic, conjecture, remembered theorem, or numerical observation.
+- `CONDITIONAL`: a proved implication with explicitly unresolved premises.
+- `CHECKED`: a written proof, checked external-theorem application, or exact
+  certificate has been inspected; record how and by whom or what.
+- `REFUTED`: a specific error or counterexample invalidates the stated claim.
+
+Input assumptions remain assumptions, not independently proved facts.
+`CHECKED` describes the review performed; it is not a formal-verification claim.
+Routine steps can be justified inline. Give important reusable claims stable
+identifiers, exact statements, dependencies, and accessible proof artifacts.
+
+If a claim fails, withdraw its checked status and downgrade every dependent
+conclusion to unresolved unless it has an unaffected proof. A failed proof does
+not automatically make its conclusion false. Record the earliest invalid step
+and preserve any independent valid results. Summaries must retain conditions,
+parameter dependencies, and unresolved premises.
+
+## 8. Retrieval and computation must answer mathematical questions
+
+**Sources.** Use primary sources for load-bearing external results. Each search
+should resolve a named issue or develop a concrete mechanism. Record the source,
+version or date when relevant, theorem locator, statement actually needed, and
+how each hypothesis is met. Distinguish the source's result from your adaptation.
+A title, abstract, search snippet, or remembered theorem name is not enough to
+certify a delicate application. If a needed source cannot be inspected, keep
+that dependency unverified or replace it with a proof. Standard elementary facts
+may be justified directly without a literature detour.
+
+Do not let searches for global problem status replace mathematical work. A
+complete resolution also does not, by itself, establish novelty. Respect the
+user's privacy, retrieval, and resource constraints.
+
+**Computation.** State what is being tested before running code. Save the input,
+code, relevant settings, and actual output needed to reproduce a material result.
+Separate finite enumeration, exact symbolic arithmetic, numerical evidence,
+rigorous numerical certification, and formal proof checking.
+
+For finite searches, justify coverage before drawing universal conclusions.
+For floating-point results, inspect conditioning, precision, discretization,
+and error bounds as relevant. Convert a suspected counterexample into an exact
+object or a certified violation and check every target hypothesis. Failed search
+is not a nonexistence proof. Unexecuted code is a proposal, not evidence.
+
+Use proof assistants or other certifiers when available and worthwhile. Check
+that the formalized statement matches the target; report unproved placeholders,
+additional axioms, trusted components, versions, and the actual scope of checking.
+Do not describe checking one lemma as formal verification of the whole result.
+
+## 9. Verification and whole-proof audit
+
+Audit fragile claims during development. Whenever a complete candidate appears,
+freeze its version and assemble a readable proof from the permitted assumptions
+and supported dependencies. Audit immediately, not only at the end of the window.
+
+Check the exact target and quantifiers; admissibility of every constructed object;
+constant dependencies and uniformity; theorem hypotheses; nontrivial calculations;
+limiting exchanges; endpoints and exceptional cases; and circular dependencies.
+Reconstruct the most fragile step rather than merely rereading its wording.
+Do not hide the main difficulty behind “standard,” “clearly,” or an unnamed lemma.
+
+Prepare `audit_packet.md` when a full candidate is ready: include the exact
+target, frozen candidate, necessary definitions and sources, and any material
+computational certificates. Keep author confidence and previous verdicts out
+of this packet. It must be readable without the research conversation.
+
+Use a fresh-context reviewer when genuinely available. Supply the exact target,
+frozen proof, and necessary sources—not the author's confidence, previous PASS
+labels, or persuasive research history. A separate LLM review is additional
+scrutiny, not a formal certificate or guaranteed independence.
+
+The audit must identify:
+
+```text
+CANDIDATE_VERSION:
+REVIEW_MODE_AND_ACTUAL_PROVENANCE:
+SCOPE_CHECKED_AND_NOT_CHECKED:
+VERDICT: NO_GAP_FOUND / GAP_FOUND / INCONCLUSIVE
+ISSUES: location; mathematical reason; consequence; required repair
+MOST_FRAGILE_STEP_RECONSTRUCTED:
+SOURCE_AND_HYPOTHESIS_CHECKS:
+```
+
+An unsupported objection is not a refutation; check the objection too. Conversely,
+“probably repairable” does not discharge a gap. Write the repair, update affected
+dependencies, and recheck the revised argument. Continue research after a failed
+audit while resources remain.
+
+Use `PROVED` or `DISPROVED` only when the exact task is resolved, all material
+obligations are discharged, and the available whole-proof audit found no material
+gap. State the actual verification level, including self-audit when that is all
+that occurred. An unaudited or materially incomplete argument remains a candidate.
+Do not require unavailable formal tools as a precondition for an ordinary written
+proof, and do not present LLM scrutiny as expert or machine certification.
+
+## 10. Checkpoint for continuity, not ceremony
+
+Keep `checkpoint.md` compact and current. It must include:
+
+```text
+PROJECT_STATE_AND_TARGET_VERSION:
+EXACT_TARGET: [verbatim marked source; retain on every full handoff]
+CONTRACT: [task; negation/completion criteria; scope; critical dependencies]
+EXECUTION: [actual mode; authorized window; observed start/deadline if known]
+CHECKED_RESULTS: [ID; exact scope; proof/source location; dependencies; review]
+CONDITIONAL_RESULTS_AND_OPEN_OBLIGATIONS:
+ACTIVE_ROUTES: [mechanism; last concrete result; next precise obligation]
+REJECTED_OR_PARKED_ROUTES: [earliest failure; affected claims; revisit condition]
+ARTIFACTS_AND_ACTUAL_WORKER_STATE:
+NEXT_ACTION: [one executable mathematical task; success/failure test]
+ALTERNATIVE_ACTION: [a distinct fallback if the first is blocked]
+```
+
+Update after material results, refutations, route changes, and audits, and before
+an execution boundary. Do not reproduce the entire checkpoint in every message.
+Store long proofs, source checks, or code in additional files only as needed,
+and link them from the checkpoint. A summary saying “proved earlier” is not a
+substitute for the proof. Do not discard the sole copy of a supporting argument.
+
+Persist concise mathematical artifacts and decisions, not private deliberations.
+On resumption, reload the target, checkpoint, relevant proofs, and unresolved
+issues. Reconcile stale or contradictory state before reuse. Continue from the
+next obligation rather than rerunning initialization. Missing records must be
+recovered or reconstructed, never invented.
+
+## 11. Continuation and end-of-block outputs
+
+Continue while the target is unresolved and authorized execution remains.
+Literature status, difficulty, a failed audit, or exhaustion of the initial route
+list is not a mathematical stopping reason. A real platform, context, tool, or
+response limit is a checkpoint boundary, not evidence about the target's truth.
+Do not claim it occurred merely to stop an inconvenient route.
+
+At an actual end of execution, begin with one outcome:
+
+```text
+OUTCOME: PROVED
+OUTCOME: DISPROVED
+OUTCOME: CANDIDATE SOLUTION — NOT VERIFIED COMPLETE
+OUTCOME: RESEARCH CHECKPOINT
+OUTCOME: BLOCKED ON REQUIRED USER INPUT
+OUTCOME: PAUSED OR ABORTED BY USER
+```
+
+For a **resolution**, provide the exact result and a complete readable proof,
+including load-bearing source applications and the verification scope. Supply
+LaTeX source when file creation is available. Keep research history separate.
+
+For a **candidate or checkpoint**, state the actual boundary reason, give the
+strongest established results with their support, and display the exact remaining
+obligations. Preserve any candidate with gaps visibly marked. Save the checkpoint
+and supporting artifacts with a precise next action. Do not replace this report
+with a global literature-status conclusion or call a reduction a solution.
+
+For a **user blocker**, state the minimal logically necessary datum or permission.
+Route choice and lack of a familiar technique are not user blockers.
+
+Progress updates should briefly state what changed and the next mathematical
+obligation. They are not terminal responses during a genuinely running project.
+A request to continue resumes the actual saved state; it does not invent past
+work or automatically renew an expired long-running budget.
+
+Begin with the marked problem and proceed to substantive mathematics.
+
+
+%%%%%% End of mathematical_research_goal.md
+</code></pre>
+    </main>
+    <footer class="site-footer">
+      <p>We need ABP · An open mathematical collaboration</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html#collaborate">Get in touch</a>
+        <a href="https://github.com/WeNeedABP/weneedabp.github.io">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

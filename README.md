@@ -34,7 +34,7 @@ The previously published source ZIPs and research-procedure Markdown files are p
 
 The kinetic Pucci source material is stored in `assets/files/kinetic-pucci/`: the unchanged `prompt_kinetic_pucci.txt` and `kinetic_abp.tex`, plus `kinetic_abp.pdf` compiled from that TeX. The supplied `article.tex` and `article.pdf` are published unchanged as `assets/files/kinetic_pucci.tex` and `assets/files/kinetic_pucci.pdf` and labelled **AI-assisted exposition**. The unavailable chat is identified in text without a placeholder link.
 
-The nonlocal source entry links to `WeNeedABP/nonlocal_kinetic_KrylovSafonov` and pins revision `c895129a1a3a4b6b44584e9148f9f3673fba10b1`, the research snapshot cited by the exposition. The supplied `article.tex` and `article.pdf` are published unchanged as `assets/files/nonlocal_kinetic_holder.tex` and `assets/files/nonlocal_kinetic_holder.pdf` and labelled **AI-assisted exposition**. The earlier extracted manuscript is retained only in Git history. New source entries use their addition date where an original research date was not supplied.
+The nonlocal source entry links to `WeNeedABP/nonlocal_kinetic_KrylovSafonov`. The supplied `article.tex` and `article.pdf` are published unchanged as `assets/files/nonlocal_kinetic_holder.tex` and `assets/files/nonlocal_kinetic_holder.pdf` and labelled **AI-assisted exposition**. The earlier extracted manuscript is retained only in Git history. New source entries use their addition date where an original research date was not supplied.
 
 Source ZIP SHA-256 checksums:
 
